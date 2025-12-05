@@ -2690,6 +2690,14 @@ void LED_Init(void)
     TRISE2 = 0;
 
 
+
+    ANSEL = 0x00;
+
+
+    ANSELH = 0x00;
+
+
+
     RE0 = 0;
     RE1 = 0;
     RE2 = 0;

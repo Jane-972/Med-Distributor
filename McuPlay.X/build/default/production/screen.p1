@@ -312,8 +312,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :UE 144 ]
 }
 "20
-[; ;screen.c: 20: static void LCD_Char(unsigned char data) {
-[v _LCD_Char `(v ~T0 @X0 1 sf1`uc ]
+[; ;screen.c: 20: void LCD_Char(unsigned char data) {
+[v _LCD_Char `(v ~T0 @X0 1 ef1`uc ]
 {
 [e :U _LCD_Char ]
 [v _data `uc ~T0 @X0 1 r1 ]

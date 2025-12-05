@@ -3,40 +3,82 @@
 [d edition pro ]
 [d chip 16F887 ]
 [d frameptr 0 ]
+"26 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
+[e E1500 . `uc
+STATE_RUNNING 0
+STATE_SETUP_ALARM 1
+STATE_SETUP_HOURS 2
+STATE_SETUP_MINUTES 3
+STATE_SETUP_SECONDS 4
+]
+"12 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\buttons.c
+[v _ButtonsInit ButtonsInit `(v  1 e 1 0 ]
+"30
+[v _ButtonsUpdate ButtonsUpdate `(v  1 e 1 0 ]
+"51
+[v _ButtonIsPressed ButtonIsPressed `(i  1 e 2 0 ]
 "5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c
 [v ___awdiv __awdiv `(i  1 e 2 0 ]
+[v i1___awdiv __awdiv `(i  1 e 2 0 ]
 "5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c
 [v ___awmod __awmod `(i  1 e 2 0 ]
+[v i1___awmod __awmod `(i  1 e 2 0 ]
 "10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
 [v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8.c
+[v ___bmul __bmul `(uc  1 e 1 0 ]
 "4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8_16.c
 [v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
 "6 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\pic\__eeprom.c
 [v ___eecpymem __eecpymem `(v  1 e 1 0 ]
 "39
 [v ___memcpyee __memcpyee `(v  1 e 1 0 ]
-"3 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\led.c
+"3 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\led.c
 [v _LED_Init LED_Init `(v  1 e 1 0 ]
-"19 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\main.c
-[v _first_alarm first_alarm `(v  1 e 1 0 ]
-"26
+"32 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
+[v _alarm_callback_1 alarm_callback_1 `(v  1 e 1 0 ]
+"39
+[v _alarm_callback_2 alarm_callback_2 `(v  1 e 1 0 ]
+"46
+[v _alarm_callback_3 alarm_callback_3 `(v  1 e 1 0 ]
+"53
+[v _alarm_callback_4 alarm_callback_4 `(v  1 e 1 0 ]
+"60
+[v _ProcessButtons ProcessButtons `(v  1 e 1 0 ]
+"164
 [v _main main `(v  1 e 1 0 ]
-"64
+"196
 [v _ISR ISR `II(v  1 e 1 0 ]
-"6 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\screen.c
+"10 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\rtc.c
+[v _bcd_to_dec bcd_to_dec `(uc  1 s 1 bcd_to_dec ]
+"13
+[v _dec_to_bcd dec_to_bcd `(uc  1 s 1 dec_to_bcd ]
+"18
+[v _I2C_Init I2C_Init `(v  1 e 1 0 ]
+"27
+[v _I2C_Start I2C_Start `(v  1 e 1 0 ]
+"32
+[v _I2C_Stop I2C_Stop `(v  1 e 1 0 ]
+"37
+[v _I2C_Write I2C_Write `(v  1 e 1 0 ]
+"44
+[v _I2C_Read I2C_Read `(uc  1 e 1 0 ]
+"6 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
 [v _LCD_SendNibble LCD_SendNibble `(v  1 s 1 LCD_SendNibble ]
 [v i1_LCD_SendNibble LCD_SendNibble `(v  1 s 1 i1_LCD_SendNibble ]
 "14
 [v _LCD_Command LCD_Command `(v  1 s 1 LCD_Command ]
 [v i1_LCD_Command LCD_Command `(v  1 s 1 i1_LCD_Command ]
 "20
-[v _LCD_Char LCD_Char `(v  1 s 1 LCD_Char ]
-[v i1_LCD_Char LCD_Char `(v  1 s 1 i1_LCD_Char ]
+[v _LCD_Char LCD_Char `(v  1 e 1 0 ]
+[v i1_LCD_Char LCD_Char `(v  1 e 1 0 ]
 "26
 [v _LCD_ClearDisplay LCD_ClearDisplay `(v  1 e 1 0 ]
 "31
 [v _LCD_String LCD_String `(v  1 e 1 0 ]
 [v i1_LCD_String LCD_String `(v  1 e 1 0 ]
+"35
+[v _LCD_Number2Digit LCD_Number2Digit `(v  1 e 1 0 ]
 "40
 [v _LCD_DisplayDate LCD_DisplayDate `(v  1 e 1 0 ]
 "55
@@ -44,7 +86,7 @@
 "85
 [v _LCD_SetCursor LCD_SetCursor `(v  1 e 1 0 ]
 [v i1_LCD_SetCursor LCD_SetCursor `(v  1 e 1 0 ]
-"13 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\servo.c
+"13 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\servo.c
 [v _Servo_Init Servo_Init `(v  1 e 1 0 ]
 "18
 [v _SetServoPosition SetServoPosition `(v  1 e 1 0 ]
@@ -56,10 +98,10 @@
 "34
 [v _SetupPins SetupPins `(v  1 s 1 SetupPins ]
 "49
-[v _SetupTimer0@servo$F216 SetupTimer0 `(v  1 s 1 SetupTimer0 ]
+[v _SetupTimer0 SetupTimer0 `(v  1 s 1 SetupTimer0 ]
 "55
 [v _Servo_Update Servo_Update `(v  1 e 1 0 ]
-"6 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time.c
+"6 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time.c
 [v _time_init time_init `(v  1 e 1 0 ]
 "15
 [v _time_update_1ms time_update_1ms `(v  1 e 1 0 ]
@@ -69,7 +111,7 @@
 [v _time_add_minutes time_add_minutes `(v  1 e 1 0 ]
 "75
 [v _time_add_hours time_add_hours `(v  1 e 1 0 ]
-"7 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time_manager.c
+"7 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
 [v _TIME_Init TIME_Init `(v  1 e 1 0 ]
 "22
 [v _TIME_SetAlarm TIME_SetAlarm `(v  1 e 1 0 ]
@@ -80,8 +122,20 @@
 "58
 [v _TIME_call_1s TIME_call_1s `(v  1 e 1 0 ]
 [s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
-"23 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X/time_manager.h
+"23 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X/time_manager.h
 [v _system_time system_time `S22  1 e 5 0 ]
+"4 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\buttons.c
+[v _buttonUpCounter buttonUpCounter `i  1 s 2 buttonUpCounter ]
+"5
+[v _buttonDownCounter buttonDownCounter `i  1 s 2 buttonDownCounter ]
+"6
+[v _buttonNextCounter buttonNextCounter `i  1 s 2 buttonNextCounter ]
+"8
+[v _buttonUpPrev buttonUpPrev `i  1 s 2 buttonUpPrev ]
+"9
+[v _buttonDownPrev buttonDownPrev `i  1 s 2 buttonDownPrev ]
+"10
+[v _buttonNextPrev buttonNextPrev `i  1 s 2 buttonNextPrev ]
 "59 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
 [v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
 "228
@@ -90,7 +144,7 @@
 [v _PORTD PORTD `VEuc  1 e 1 @8 ]
 "459
 [v _INTCON INTCON `VEuc  1 e 1 @11 ]
-[s S91 . 1 `uc 1 RBIF 1 0 :1:0 
+[s S121 . 1 `uc 1 RBIF 1 0 :1:0 
 `uc 1 INTF 1 0 :1:1 
 `uc 1 T0IF 1 0 :1:2 
 `uc 1 RBIE 1 0 :1:3 
@@ -100,17 +154,96 @@
 `uc 1 GIE 1 0 :1:7 
 ]
 "482
-[s S100 . 1 `uc 1 . 1 0 :2:0 
+[s S130 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 TMR0IF 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 TMR0IE 1 0 :1:5 
 ]
-[u S105 . 1 `S91 1 . 1 0 `S100 1 . 1 0 ]
-[v _INTCONbits INTCONbits `VES105  1 e 1 @11 ]
+[u S135 . 1 `S121 1 . 1 0 `S130 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES135  1 e 1 @11 ]
+"843
+[v _SSPBUF SSPBUF `VEuc  1 e 1 @19 ]
+"850
+[v _SSPCON SSPCON `VEuc  1 e 1 @20 ]
 "1346
 [v _OPTION_REG OPTION_REG `VEuc  1 e 1 @129 ]
+[s S430 . 1 `uc 1 PS 1 0 :3:0 
+`uc 1 PSA 1 0 :1:3 
+`uc 1 T0SE 1 0 :1:4 
+`uc 1 T0CS 1 0 :1:5 
+`uc 1 INTEDG 1 0 :1:6 
+`uc 1 nRBPU 1 0 :1:7 
+]
+"1366
+[s S437 . 1 `uc 1 PS0 1 0 :1:0 
+`uc 1 PS1 1 0 :1:1 
+`uc 1 PS2 1 0 :1:2 
+]
+[u S441 . 1 `S430 1 . 1 0 `S437 1 . 1 0 ]
+[v _OPTION_REGbits OPTION_REGbits `VES441  1 e 1 @129 ]
 "1602
 [v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"1979
+[v _SSPCON2 SSPCON2 `VEuc  1 e 1 @145 ]
+[s S488 . 1 `uc 1 SEN 1 0 :1:0 
+`uc 1 RSEN 1 0 :1:1 
+`uc 1 PEN 1 0 :1:2 
+`uc 1 RCEN 1 0 :1:3 
+`uc 1 ACKEN 1 0 :1:4 
+`uc 1 ACKDT 1 0 :1:5 
+`uc 1 ACKSTAT 1 0 :1:6 
+`uc 1 GCEN 1 0 :1:7 
+]
+"1996
+[u S497 . 1 `S488 1 . 1 0 ]
+[v _SSPCON2bits SSPCON2bits `VES497  1 e 1 @145 ]
+"2048
+[v _SSPADD SSPADD `VEuc  1 e 1 @147 ]
+"2177
+[v _SSPSTAT SSPSTAT `VEuc  1 e 1 @148 ]
+[s S510 . 1 `uc 1 BF 1 0 :1:0 
+`uc 1 UA 1 0 :1:1 
+`uc 1 R_nW 1 0 :1:2 
+`uc 1 S 1 0 :1:3 
+`uc 1 P 1 0 :1:4 
+`uc 1 D_nA 1 0 :1:5 
+`uc 1 CKE 1 0 :1:6 
+`uc 1 SMP 1 0 :1:7 
+]
+"2231
+[s S519 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 R 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 D 1 0 :1:5 
+]
+[s S524 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 I2C_READ 1 0 :1:2 
+`uc 1 I2C_START 1 0 :1:3 
+`uc 1 I2C_STOP 1 0 :1:4 
+`uc 1 I2C_DATA 1 0 :1:5 
+]
+[s S530 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 nW 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 nA 1 0 :1:5 
+]
+[s S535 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 nWRITE 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 nADDRESS 1 0 :1:5 
+]
+[s S540 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 R_W 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 D_A 1 0 :1:5 
+]
+[s S545 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 READ_WRITE 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 DATA_ADDRESS 1 0 :1:5 
+]
+[u S550 . 1 `S510 1 . 1 0 `S519 1 . 1 0 `S524 1 . 1 0 `S530 1 . 1 0 `S535 1 . 1 0 `S540 1 . 1 0 `S545 1 . 1 0 ]
+[v _SSPSTATbits SSPSTATbits `VES550  1 e 1 @148 ]
 "3387
 [v _ANSEL ANSEL `VEuc  1 e 1 @392 ]
 "3449
@@ -119,6 +252,12 @@
 [v _RB0 RB0 `VEb  1 e 0 @48 ]
 "4110
 [v _RB1 RB1 `VEb  1 e 0 @49 ]
+"4119
+[v _RB4 RB4 `VEb  1 e 0 @52 ]
+"4122
+[v _RB5 RB5 `VEb  1 e 0 @53 ]
+"4125
+[v _RB6 RB6 `VEb  1 e 0 @54 ]
 "4143
 [v _RC2 RC2 `VEb  1 e 0 @58 ]
 "4200
@@ -137,8 +276,18 @@
 [v _TRISB0 TRISB0 `VEb  1 e 0 @1072 ]
 "4431
 [v _TRISB1 TRISB1 `VEb  1 e 0 @1073 ]
+"4440
+[v _TRISB4 TRISB4 `VEb  1 e 0 @1076 ]
+"4443
+[v _TRISB5 TRISB5 `VEb  1 e 0 @1077 ]
+"4446
+[v _TRISB6 TRISB6 `VEb  1 e 0 @1078 ]
 "4458
 [v _TRISC2 TRISC2 `VEb  1 e 0 @1082 ]
+"4461
+[v _TRISC3 TRISC3 `VEb  1 e 0 @1083 ]
+"4464
+[v _TRISC4 TRISC4 `VEb  1 e 0 @1084 ]
 "4491
 [v _TRISD5 TRISD5 `VEb  1 e 0 @1093 ]
 "4494
@@ -151,33 +300,37 @@
 [v _TRISE1 TRISE1 `VEb  1 e 0 @1097 ]
 "4506
 [v _TRISE2 TRISE2 `VEb  1 e 0 @1098 ]
-"62 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\main.c
-[v _second_counter second_counter `i  1 s 2 second_counter ]
-"7 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\servo.c
+"4620
+[v _WPUB4 WPUB4 `VEb  1 e 0 @1196 ]
+"4623
+[v _WPUB5 WPUB5 `VEb  1 e 0 @1197 ]
+"4626
+[v _WPUB6 WPUB6 `VEb  1 e 0 @1198 ]
+"26 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
+[v _current_state current_state `E1500  1 s 1 current_state ]
+"27
+[v _current_alarm current_alarm `uc  1 s 1 current_alarm ]
+"28
+[v _temp_hours temp_hours `uc  1 s 1 temp_hours ]
+"29
+[v _temp_minutes temp_minutes `uc  1 s 1 temp_minutes ]
+"30
+[v _temp_seconds temp_seconds `uc  1 s 1 temp_seconds ]
+"194
+[v _ms_counter_for_display ms_counter_for_display `i  1 s 2 ms_counter_for_display ]
+"7 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\servo.c
 [v _servo_positions servo_positions `VE[4]ui  1 s 8 servo_positions ]
 "8
 [v _frame_counter frame_counter `VEuc  1 s 1 frame_counter ]
-"5 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time_manager.c
-[s S315 alarm_t 8 `S22 1 time 5 0 `uc 1 enabled 1 5 `uc 1 triggered 1 6 `*.27(v 1 callback 1 7 ]
-[v _alarms alarms `[4]S315  1 s 32 alarms ]
-"26 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\main.c
+"5 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
+[s S367 alarm_t 8 `S22 1 time 5 0 `uc 1 enabled 1 5 `uc 1 triggered 1 6 `*.27(v 1 callback 1 7 ]
+[v _alarms alarms `[4]S367  1 s 32 alarms ]
+"164 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
 [v _main main `(v  1 e 1 0 ]
 {
-"53
+"190
 } 0
-"22 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time_manager.c
-[v _TIME_SetAlarm TIME_SetAlarm `(v  1 e 1 0 ]
-{
-[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 wreg ]
-[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 wreg ]
-[v TIME_SetAlarm@hours hours `uc  1 p 1 12 ]
-[v TIME_SetAlarm@minutes minutes `uc  1 p 1 13 ]
-[v TIME_SetAlarm@seconds seconds `uc  1 p 1 14 ]
-[v TIME_SetAlarm@callback callback `*.27(v  1 p 1 15 ]
-[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 17 ]
-"29
-} 1
-"7
+"7 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
 [v _TIME_Init TIME_Init `(v  1 e 1 0 ]
 {
 [v TIME_Init@time_hours time_hours `uc  1 p 1 wreg ]
@@ -191,17 +344,7 @@
 [v TIME_Init@time_hours time_hours `uc  1 p 1 18 ]
 "20
 } 1
-"44 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time.c
-[v _time_set time_set `(v  1 e 1 0 ]
-{
-[s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
-[v time_set@time time `*.4S22  1 p 1 8 ]
-[v time_set@hours hours `uc  1 p 1 9 ]
-[v time_set@minutes minutes `uc  1 p 1 10 ]
-[v time_set@seconds seconds `uc  1 p 1 11 ]
-"50
-} 0
-"6
+"6 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time.c
 [v _time_init time_init `(v  1 e 1 0 ]
 {
 [s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
@@ -211,13 +354,13 @@
 [v time_init@seconds seconds `uc  1 p 1 12 ]
 "12
 } 0
-"13 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\servo.c
+"13 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\servo.c
 [v _Servo_Init Servo_Init `(v  1 e 1 0 ]
 {
 "16
 } 0
 "49
-[v _SetupTimer0@servo$F216 SetupTimer0 `(v  1 s 1 SetupTimer0 ]
+[v _SetupTimer0 SetupTimer0 `(v  1 s 1 SetupTimer0 ]
 {
 "53
 } 0
@@ -243,25 +386,43 @@
 [v SetServoPosition@servo servo `uc  1 p 1 11 ]
 "24
 } 1
-"3 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\led.c
-[v _LED_Init LED_Init `(v  1 e 1 0 ]
+"60 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
+[v _ProcessButtons ProcessButtons `(v  1 e 1 0 ]
 {
-"14
+"97
+[v ProcessButtons@callbacks callbacks `[4]*.27(v  1 a 4 23 ]
+"96
+[v ProcessButtons@F1517 F1517 `[4]*.27(v  1 s 4 F1517 ]
+"162
 } 0
-"31 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\screen.c
+"22 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
+[v _TIME_SetAlarm TIME_SetAlarm `(v  1 e 1 0 ]
+{
+[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 wreg ]
+[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 wreg ]
+[v TIME_SetAlarm@hours hours `uc  1 p 1 12 ]
+[v TIME_SetAlarm@minutes minutes `uc  1 p 1 13 ]
+[v TIME_SetAlarm@seconds seconds `uc  1 p 1 14 ]
+[v TIME_SetAlarm@callback callback `*.27(v  1 p 1 15 ]
+[v TIME_SetAlarm@alarm_idx alarm_idx `uc  1 p 1 17 ]
+"29
+} 1
+"44 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time.c
+[v _time_set time_set `(v  1 e 1 0 ]
+{
+[s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
+[v time_set@time time `*.4S22  1 p 1 8 ]
+[v time_set@hours hours `uc  1 p 1 9 ]
+[v time_set@minutes minutes `uc  1 p 1 10 ]
+[v time_set@seconds seconds `uc  1 p 1 11 ]
+"50
+} 0
+"31 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
 [v _LCD_String LCD_String `(v  1 e 1 0 ]
 {
-[v LCD_String@str str `*.24DCuc  1 p 1 13 ]
+[v LCD_String@str str `*.24DCuc  1 p 1 18 ]
 "33
 } 0
-"20
-[v _LCD_Char LCD_Char `(v  1 s 1 LCD_Char ]
-{
-[v LCD_Char@data data `uc  1 p 1 wreg ]
-[v LCD_Char@data data `uc  1 p 1 wreg ]
-[v LCD_Char@data data `uc  1 p 1 12 ]
-"24
-} 1
 "85
 [v _LCD_SetCursor LCD_SetCursor `(v  1 e 1 0 ]
 {
@@ -275,15 +436,69 @@
 [v LCD_SetCursor@row row `uc  1 p 1 14 ]
 "89
 } 1
-"55
-[v _LCD_Init LCD_Init `(v  1 e 1 0 ]
+"35
+[v _LCD_Number2Digit LCD_Number2Digit `(v  1 e 1 0 ]
 {
-"83
+[v LCD_Number2Digit@number number `uc  1 p 1 wreg ]
+[v LCD_Number2Digit@number number `uc  1 p 1 wreg ]
+[v LCD_Number2Digit@number number `uc  1 p 1 20 ]
+"38
+} 1
+"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c
+[v ___awmod __awmod `(i  1 e 2 0 ]
+{
+"10
+[v ___awmod@sign sign `uc  1 a 1 13 ]
+[v ___awmod@counter counter `uc  1 a 1 12 ]
+"5
+[v ___awmod@divisor divisor `i  1 p 2 8 ]
+[v ___awmod@dividend dividend `i  1 p 2 10 ]
+"34
 } 0
+"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c
+[v ___awdiv __awdiv `(i  1 e 2 0 ]
+{
+"10
+[v ___awdiv@quotient quotient `i  1 a 2 14 ]
+"11
+[v ___awdiv@sign sign `uc  1 a 1 13 ]
+[v ___awdiv@counter counter `uc  1 a 1 12 ]
+"5
+[v ___awdiv@divisor divisor `i  1 p 2 8 ]
+[v ___awdiv@dividend dividend `i  1 p 2 10 ]
+"41
+} 0
+"20 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
+[v _LCD_Char LCD_Char `(v  1 e 1 0 ]
+{
+[v LCD_Char@data data `uc  1 p 1 wreg ]
+[v LCD_Char@data data `uc  1 p 1 wreg ]
+[v LCD_Char@data data `uc  1 p 1 17 ]
+"24
+} 1
 "26
 [v _LCD_ClearDisplay LCD_ClearDisplay `(v  1 e 1 0 ]
 {
 "29
+} 0
+"51 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\buttons.c
+[v _ButtonIsPressed ButtonIsPressed `(i  1 e 2 0 ]
+{
+"52
+[v ButtonIsPressed@result result `i  1 a 2 12 ]
+"51
+[v ButtonIsPressed@button button `i  1 p 2 8 ]
+"78
+} 0
+"3 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\led.c
+[v _LED_Init LED_Init `(v  1 e 1 0 ]
+{
+"22
+} 0
+"55 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
+[v _LCD_Init LCD_Init `(v  1 e 1 0 ]
+{
+"83
 } 0
 "14
 [v _LCD_Command LCD_Command `(v  1 s 1 LCD_Command ]
@@ -301,12 +516,17 @@
 [v LCD_SendNibble@nibble nibble `uc  1 p 1 10 ]
 "12
 } 1
-"64 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\main.c
+"12 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\buttons.c
+[v _ButtonsInit ButtonsInit `(v  1 e 1 0 ]
+{
+"28
+} 0
+"196 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
 [v _ISR ISR `II(v  1 e 1 0 ]
 {
-"87
+"223
 } 0
-"58 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time_manager.c
+"58 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
 [v _TIME_call_1s TIME_call_1s `(v  1 e 1 0 ]
 {
 "60
@@ -318,12 +538,27 @@
 [v checkAlarms@i i `uc  1 a 1 12 ]
 "51
 } 0
-"19 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\main.c
-[v _first_alarm first_alarm `(v  1 e 1 0 ]
+"46 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\main.c
+[v _alarm_callback_3 alarm_callback_3 `(v  1 e 1 0 ]
 {
-"24
+"51
 } 0
-"85 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\screen.c
+"39
+[v _alarm_callback_2 alarm_callback_2 `(v  1 e 1 0 ]
+{
+"44
+} 0
+"32
+[v _alarm_callback_1 alarm_callback_1 `(v  1 e 1 0 ]
+{
+"37
+} 0
+"53
+[v _alarm_callback_4 alarm_callback_4 `(v  1 e 1 0 ]
+{
+"58
+} 0
+"85 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
 [v i1_LCD_SetCursor LCD_SetCursor `(v  1 e 1 0 ]
 {
 [v i1LCD_SetCursor@row row `uc  1 p 1 wreg ]
@@ -344,7 +579,7 @@
 [v i1LCD_Command@cmd cmd `uc  1 p 1 4 ]
 "18
 } 1
-"26 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\servo.c
+"26 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\servo.c
 [v _Servo_Open Servo_Open `(v  1 e 1 0 ]
 {
 [v Servo_Open@servo servo `uc  1 p 1 wreg ]
@@ -361,38 +596,62 @@
 [v i1SetServoPosition@servo servo `uc  1 p 1 3 ]
 "24
 } 1
-"54 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time_manager.c
+"54 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time_manager.c
 [v _TIME_call_1ms TIME_call_1ms `(v  1 e 1 0 ]
 {
 "56
 } 0
-"15 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\time.c
+"15 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\time.c
 [v _time_update_1ms time_update_1ms `(v  1 e 1 0 ]
 {
 [s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
 [v time_update_1ms@time time `*.39S22  1 p 2 0 ]
 "41
 } 0
-"55 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\servo.c
+"55 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\servo.c
 [v _Servo_Update Servo_Update `(v  1 e 1 0 ]
 {
 "62
 } 0
-"40 C:\Users\ASUS\Desktop\Proteus\McuPlay\McuPlay.X\screen.c
+"40 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
 [v _LCD_DisplayDate LCD_DisplayDate `(v  1 e 1 0 ]
 {
 [s S22 . 5 `uc 1 hours 1 0 `uc 1 minutes 1 1 `uc 1 seconds 1 2 `us 1 milliseconds 2 3 ]
 [v LCD_DisplayDate@time time `*.39S22  1 p 2 11 ]
 "53
 } 0
-"31
+"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c
+[v i1___awmod __awmod `(i  1 e 2 0 ]
+{
+"10
+[v i1___awmod@sign sign `uc  1 a 1 5 ]
+[v i1___awmod@counter counter `uc  1 a 1 4 ]
+"5
+[v i1___awmod@divisor divisor `i  1 p 2 0 ]
+[v i1___awmod@dividend dividend `i  1 p 2 2 ]
+"34
+} 0
+"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c
+[v i1___awdiv __awdiv `(i  1 e 2 0 ]
+{
+"10
+[v i1___awdiv@quotient quotient `i  1 a 2 6 ]
+"11
+[v i1___awdiv@sign sign `uc  1 a 1 5 ]
+[v i1___awdiv@counter counter `uc  1 a 1 4 ]
+"5
+[v i1___awdiv@divisor divisor `i  1 p 2 0 ]
+[v i1___awdiv@dividend dividend `i  1 p 2 2 ]
+"41
+} 0
+"31 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\screen.c
 [v i1_LCD_String LCD_String `(v  1 e 1 0 ]
 {
 [v i1LCD_String@str str `*.24DCuc  1 p 1 10 ]
 "33
 } 0
 "20
-[v i1_LCD_Char LCD_Char `(v  1 s 1 i1_LCD_Char ]
+[v i1_LCD_Char LCD_Char `(v  1 e 1 0 ]
 {
 [v i1LCD_Char@data data `uc  1 p 1 wreg ]
 [v i1LCD_Char@data data `uc  1 p 1 wreg ]
@@ -407,27 +666,8 @@
 [v i1LCD_SendNibble@nibble nibble `uc  1 p 1 2 ]
 "12
 } 1
-"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c
-[v ___awmod __awmod `(i  1 e 2 0 ]
+"30 C:\Users\ALEXANDER\Desktop\Med_Dist\Med-Distributor\McuPlay.X\buttons.c
+[v _ButtonsUpdate ButtonsUpdate `(v  1 e 1 0 ]
 {
-"10
-[v ___awmod@sign sign `uc  1 a 1 5 ]
-[v ___awmod@counter counter `uc  1 a 1 4 ]
-"5
-[v ___awmod@divisor divisor `i  1 p 2 0 ]
-[v ___awmod@dividend dividend `i  1 p 2 2 ]
-"34
-} 0
-"5 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c
-[v ___awdiv __awdiv `(i  1 e 2 0 ]
-{
-"10
-[v ___awdiv@quotient quotient `i  1 a 2 6 ]
-"11
-[v ___awdiv@sign sign `uc  1 a 1 5 ]
-[v ___awdiv@counter counter `uc  1 a 1 4 ]
-"5
-[v ___awdiv@divisor divisor `i  1 p 2 0 ]
-[v ___awdiv@dividend dividend `i  1 p 2 2 ]
-"41
+"49
 } 0

@@ -2701,12 +2701,13 @@ void time_set(time_t *time, uint8_t hours, uint8_t minutes, uint8_t seconds);
 
 
 
-void LCD_Init();
-void LCD_ClearDisplay();
+void LCD_Init(void);
+void LCD_ClearDisplay(void);
 void LCD_String(const char *str);
 void LCD_Number2Digit(unsigned char number);
 void LCD_SetCursor(unsigned char row, unsigned char col);
 void LCD_DisplayDate(time_t *time);
+void LCD_Char(unsigned char data);
 # 2 "screen.c" 2
 
 
@@ -2726,7 +2727,7 @@ static void LCD_Command(unsigned char cmd) {
     LCD_SendNibble(cmd & 0x0F);
 }
 
-static void LCD_Char(unsigned char data) {
+void LCD_Char(unsigned char data) {
     RB0 = 1;
     LCD_SendNibble(data >> 4);
     LCD_SendNibble(data & 0x0F);

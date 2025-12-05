@@ -17,7 +17,7 @@ static void LCD_Command(unsigned char cmd) {
     LCD_SendNibble(cmd & 0x0F);
 }
 
-static void LCD_Char(unsigned char data) {
+void LCD_Char(unsigned char data) {
     LCD_RS = 1;
     LCD_SendNibble(data >> 4);
     LCD_SendNibble(data & 0x0F);
