@@ -17,7 +17,7 @@ static void LCD_Command(unsigned char cmd) {
     LCD_SendNibble(cmd & 0x0F);
 }
 
-static void LCD_Char(unsigned char data) {
+void LCD_Char(unsigned char data) {
     LCD_RS = 1;
     LCD_SendNibble(data >> 4);
     LCD_SendNibble(data & 0x0F);
@@ -87,4 +87,3 @@ void LCD_SetCursor(unsigned char row, unsigned char col) {
     address = (row == 0) ? 0x80 : 0xC0;
     LCD_Command(address + col);
 }
-

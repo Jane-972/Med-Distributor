@@ -2704,15 +2704,16 @@ void time_set(time_t *time, uint8_t hours, uint8_t minutes, uint8_t seconds);
 
 
 
-void LCD_Init();
-void LCD_ClearDisplay();
+void LCD_Init(void);
+void LCD_ClearDisplay(void);
 void LCD_String(const char *str);
 void LCD_Number2Digit(unsigned char number);
 void LCD_SetCursor(unsigned char row, unsigned char col);
 void LCD_DisplayDate(time_t *time);
+void LCD_Char(unsigned char data);
 # 5 "main.c" 2
 # 1 "./servo.h" 1
-# 10 "./servo.h"
+# 11 "./servo.h"
 void Servo_Init(void);
 void Servo_Open(unsigned char servo);
 void Servo_Close(unsigned char servo);
@@ -2748,6 +2749,18 @@ time_t system_time;
 # 12 "./led.h"
 void LED_Init(void);
 # 9 "main.c" 2
+# 1 "./buttons.h" 1
+# 10 "./buttons.h"
+typedef enum{
+    BUTTON_STATE_IDLE,
+    BUTTON_STATE_PRESSED,
+    BUTTON_STATE_RELEASED
+} ButtonState;
+
+void ButtonsInit(void);
+int ButtonIsPressed(int button);
+void ButtonsUpdate(void);
+# 10 "main.c" 2
 
 #pragma config FOSC = HS
 #pragma config WDTE = OFF
@@ -2755,51 +2768,282 @@ void LED_Init(void);
 #pragma config BOREN = ON
 #pragma config LVP = OFF
 
-static void SetupTimer0(void);
 
 
-void first_alarm(){
+
+
+typedef enum {
+    STATE_RUNNING,
+    STATE_SETUP_ALARM,
+    STATE_SETUP_HOURS,
+    STATE_SETUP_MINUTES,
+    STATE_SETUP_SECONDS
+} system_state_t;
+
+static system_state_t current_state = STATE_RUNNING;
+static uint8_t current_alarm = 0;
+static uint8_t temp_hours = 0;
+static uint8_t temp_minutes = 0;
+static uint8_t temp_seconds = 0;
+
+
+static uint8_t servo_timer[4] = {0, 0, 0, 0};
+static uint8_t servo_open_duration = 5;
+
+
+static uint8_t buzzer_timer = 0;
+static uint8_t buzzer_duration = 5;
+
+
+static uint8_t display_needs_update = 1;
+static uint8_t last_displayed_seconds = 0xFF;
+
+void alarm_callback_1() {
     LCD_SetCursor(1, 0);
-    LCD_String("OPEN 1");
+    LCD_String("PILL 1 READY   ");
     Servo_Open(1);
-    RE1 = 1;
+    RE2 = 1;
+    RE1 = 0;
+    RE0 = 0;
+    RC5 = 1;
+    servo_timer[0] = servo_open_duration;
+    buzzer_timer = buzzer_duration;
 }
 
-void main(void) {
-    LCD_Init();
-    Servo_Init();
-    LED_Init();
-
-    TIME_Init(9, 30, 0);
-    TIME_SetAlarm(0, 9, 30, 10, first_alarm);
-
-    LCD_SetCursor(0, 0);
-    LCD_String("Entrez 1er");
-
-
+void alarm_callback_2() {
     LCD_SetCursor(1, 0);
-    LCD_String("In 10 seconds");
+    LCD_String("PILL 2 READY   ");
+    Servo_Open(2);
+    RE2 = 1;
+    RE1 = 0;
+    RE0 = 0;
+    RC5 = 1;
+    servo_timer[1] = servo_open_duration;
+    buzzer_timer = buzzer_duration;
+}
+
+void alarm_callback_3() {
+    LCD_SetCursor(1, 0);
+    LCD_String("PILL 3 READY   ");
+    Servo_Open(3);
+    RE2 = 1;
+    RE1 = 0;
+    RE0 = 0;
+    RC5 = 1;
+    servo_timer[2] = servo_open_duration;
+    buzzer_timer = buzzer_duration;
+}
+
+void alarm_callback_4() {
+    LCD_SetCursor(1, 0);
+    LCD_String("PILL 4 READY   ");
+    Servo_Open(4);
+    RE2 = 1;
+    RE1 = 0;
+    RE0 = 0;
+    RC5 = 1;
+    servo_timer[3] = servo_open_duration;
+    buzzer_timer = buzzer_duration;
+}
+
+void UpdateDisplay(void) {
+    switch(current_state) {
+        case STATE_SETUP_ALARM:
+            LCD_ClearDisplay();
+            LCD_SetCursor(0, 0);
+            LCD_String("Setup Alarm ");
+            LCD_Char('1' + current_alarm);
+            LCD_SetCursor(1, 0);
+            LCD_String("Press NEXT");
+            break;
+
+        case STATE_SETUP_HOURS:
+            LCD_SetCursor(0, 0);
+            LCD_String("Set Hours:      ");
+            LCD_SetCursor(1, 0);
+            LCD_Number2Digit(temp_hours);
+            LCD_String(":--:--        ");
+            break;
+
+        case STATE_SETUP_MINUTES:
+            LCD_SetCursor(0, 0);
+            LCD_String("Set Minutes:    ");
+            LCD_SetCursor(1, 0);
+            LCD_Number2Digit(temp_hours);
+            LCD_Char(':');
+            LCD_Number2Digit(temp_minutes);
+            LCD_String(":--        ");
+            break;
+
+        case STATE_SETUP_SECONDS:
+            LCD_SetCursor(0, 0);
+            LCD_String("Set Seconds:    ");
+            LCD_SetCursor(1, 0);
+            LCD_Number2Digit(temp_hours);
+            LCD_Char(':');
+            LCD_Number2Digit(temp_minutes);
+            LCD_Char(':');
+            LCD_Number2Digit(temp_seconds);
+            LCD_String("        ");
+            break;
+
+        case STATE_RUNNING:
+
+            if(last_displayed_seconds != system_time.seconds) {
+                LCD_SetCursor(0, 0);
+                LCD_DisplayDate(&system_time);
 
 
-    Servo_Close(1);
-    Servo_Close(2);
-    Servo_Close(3);
-    Servo_Close(4);
+                uint8_t alarm_active = 0;
+                for(uint8_t i = 0; i < 4; i++) {
+                    if(servo_timer[i] > 0) {
+                        alarm_active = 1;
+                        break;
+                    }
+                }
 
-    _delay((unsigned long)((500)*(20000000/4000.0)));
-    LCD_ClearDisplay();
 
+                if(!alarm_active) {
+                    LCD_SetCursor(1, 0);
+                    LCD_String("                ");
+                }
 
-    while(1) {
+                last_displayed_seconds = system_time.seconds;
+            }
+            break;
     }
 }
 
-static void SetupTimer0(void) {
-    OPTION_REG = 0x84;
-    TMR0 = 100;
-    INTCON = 0xA0;
+void ProcessButtons(void) {
+    if(ButtonIsPressed(2)) {
+        switch(current_state) {
+            case STATE_RUNNING:
+                current_state = STATE_SETUP_ALARM;
+                current_alarm = 0;
+                temp_hours = system_time.hours;
+                temp_minutes = system_time.minutes;
+                temp_seconds = system_time.seconds;
+                RE0 = 1;
+                RE1 = 0;
+                RE2 = 0;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_ALARM:
+                current_state = STATE_SETUP_HOURS;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_HOURS:
+                current_state = STATE_SETUP_MINUTES;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_MINUTES:
+                current_state = STATE_SETUP_SECONDS;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_SECONDS:
+
+                alarm_callback_t callbacks[] = {alarm_callback_1, alarm_callback_2,
+                                               alarm_callback_3, alarm_callback_4};
+                TIME_SetAlarm(current_alarm, temp_hours, temp_minutes,
+                            temp_seconds, callbacks[current_alarm]);
+
+                current_alarm++;
+                if(current_alarm >= 4) {
+
+                    current_state = STATE_RUNNING;
+                    RE0 = 0;
+                    RE1 = 1;
+                    RE2 = 0;
+                    last_displayed_seconds = 0xFF;
+                } else {
+
+                    current_state = STATE_SETUP_ALARM;
+                    temp_hours = system_time.hours;
+                    temp_minutes = system_time.minutes;
+                    temp_seconds = system_time.seconds;
+                }
+                display_needs_update = 1;
+                break;
+        }
+    }
+
+    if(ButtonIsPressed(0)) {
+        switch(current_state) {
+            case STATE_SETUP_HOURS:
+                temp_hours = (temp_hours + 1) % 24;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_MINUTES:
+                temp_minutes = (temp_minutes + 1) % 60;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_SECONDS:
+                temp_seconds = (temp_seconds + 1) % 60;
+                display_needs_update = 1;
+                break;
+        }
+    }
+
+    if(ButtonIsPressed(1)) {
+        switch(current_state) {
+            case STATE_SETUP_HOURS:
+                if(temp_hours == 0) temp_hours = 23;
+                else temp_hours--;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_MINUTES:
+                if(temp_minutes == 0) temp_minutes = 59;
+                else temp_minutes--;
+                display_needs_update = 1;
+                break;
+
+            case STATE_SETUP_SECONDS:
+                if(temp_seconds == 0) temp_seconds = 59;
+                else temp_seconds--;
+                display_needs_update = 1;
+                break;
+        }
+    }
 }
 
+void main(void) {
+
+    TRISC5 = 0;
+    RC5 = 0;
+
+    LCD_Init();
+    Servo_Init();
+    LED_Init();
+    ButtonsInit();
+
+
+    TIME_Init(9, 30, 0);
+# 284 "main.c"
+    LCD_SetCursor(0, 0);
+    LCD_String("Pill System");
+    LCD_SetCursor(1, 0);
+    LCD_String("Press NEXT");
+
+    RE1 = 1;
+
+    while(1) {
+        ProcessButtons();
+
+        if(display_needs_update) {
+            UpdateDisplay();
+            display_needs_update = 0;
+        }
+
+        _delay((unsigned long)((10)*(20000000/4000.0)));
+    }
+}
 
 static int second_counter = 1000;
 
@@ -2808,22 +3052,42 @@ void __attribute__((picinterrupt(("")))) ISR(void) {
         TMR0 = 100;
         INTCONbits.T0IF = 0;
 
-
         Servo_Update();
         TIME_call_1ms();
+        ButtonsUpdate();
 
-
-        if(--second_counter == 0){
+        if(--second_counter == 0) {
             TIME_call_1s();
 
-            LCD_SetCursor(0, 0);
-            LCD_DisplayDate(&system_time);
 
-            RE2 = !RE2;
+            if(buzzer_timer > 0) {
+                buzzer_timer--;
+                if(buzzer_timer == 0) {
+                    RC5 = 0;
+                }
+            }
 
+
+            for(uint8_t i = 0; i < 4; i++) {
+                if(servo_timer[i] > 0) {
+                    servo_timer[i]--;
+                    if(servo_timer[i] == 0) {
+                        Servo_Close(i + 1);
+
+                        if(current_state == STATE_RUNNING) {
+                            RE2 = 0;
+                            RE1 = 1;
+                            RE0 = 0;
+                        }
+                    }
+                }
+            }
+
+            if(current_state == STATE_RUNNING) {
+                display_needs_update = 1;
+            }
 
             second_counter = 1000;
         }
-
     }
 }

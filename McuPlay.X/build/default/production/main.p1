@@ -3,57 +3,78 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./time.h: 8: typedef struct {
 [s S142 `uc 1 `uc 1 `uc 1 `us 1 ]
 [n S142 . hours minutes seconds milliseconds ]
+"29 main.c
+[; ;main.c: 29: 
+[c E1500 0 1 2 3 4 .. ]
+[n E1500 . STATE_RUNNING STATE_SETUP_ALARM STATE_SETUP_HOURS STATE_SETUP_MINUTES STATE_SETUP_SECONDS  ]
 "16 ./screen.h
 [; ;./screen.h: 16: void LCD_SetCursor(unsigned char row, unsigned char col);
 [v _LCD_SetCursor `(v ~T0 @X0 0 ef2`uc`uc ]
 "14
 [; ;./screen.h: 14: void LCD_String(const char *str);
 [v _LCD_String `(v ~T0 @X0 0 ef1`*Cuc ]
-"11 ./servo.h
-[; ;./servo.h: 11: void Servo_Open(unsigned char servo);
+"12 ./servo.h
+[; ;./servo.h: 12: void Servo_Open(unsigned char servo);
 [v _Servo_Open `(v ~T0 @X0 0 ef1`uc ]
-"4212 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
+"4215 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4215: extern volatile __bit RE2 __attribute__((address(0x4A)));
+[v _RE2 `Vb ~T0 @X0 0 e@74 ]
+"4212
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4212: extern volatile __bit RE1 __attribute__((address(0x49)));
 [v _RE1 `Vb ~T0 @X0 0 e@73 ]
+"4209
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4209: extern volatile __bit RE0 __attribute__((address(0x48)));
+[v _RE0 `Vb ~T0 @X0 0 e@72 ]
+"4152
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4152: extern volatile __bit RC5 __attribute__((address(0x3D)));
+[v _RC5 `Vb ~T0 @X0 0 e@61 ]
+"13 ./screen.h
+[; ;./screen.h: 13: void LCD_ClearDisplay(void);
+[v _LCD_ClearDisplay `(v ~T0 @X0 0 ef ]
+"18
+[; ;./screen.h: 18: void LCD_Char(unsigned char data);
+[v _LCD_Char `(v ~T0 @X0 0 ef1`uc ]
+"15
+[; ;./screen.h: 15: void LCD_Number2Digit(unsigned char number);
+[v _LCD_Number2Digit `(v ~T0 @X0 0 ef1`uc ]
+"17
+[; ;./screen.h: 17: void LCD_DisplayDate(time_t *time);
+[v _LCD_DisplayDate `(v ~T0 @X0 0 ef1`*S142 ]
+"17 ./buttons.h
+[; ;./buttons.h: 17: int ButtonIsPressed(int button);
+[v _ButtonIsPressed `(i ~T0 @X0 0 ef1`i ]
+[v F1527 `(v ~T0 @X0 0 t? ]
+[v F1533 `(v ~T0 @X0 0 t? ]
+[v F1482 `(v ~T0 @X0 0 t? ]
+"20 ./time_manager.h
+[; ;./time_manager.h: 20: void TIME_SetAlarm(uint8_t alarm_idx, uint8_t hours, uint8_t minutes, uint8_t seconds, alarm_callback_t callback);
+[v _TIME_SetAlarm `(v ~T0 @X0 0 ef5`uc`uc`uc`uc`*F1482 ]
 [p mainexit ]
+"4467 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4467: extern volatile __bit TRISC5 __attribute__((address(0x43D)));
+[v _TRISC5 `Vb ~T0 @X0 0 e@1085 ]
 "12 ./screen.h
-[; ;./screen.h: 12: void LCD_Init();
-[v _LCD_Init `(v ~T0 @X0 0 e? ]
-"10 ./servo.h
-[; ;./servo.h: 10: void Servo_Init(void);
+[; ;./screen.h: 12: void LCD_Init(void);
+[v _LCD_Init `(v ~T0 @X0 0 ef ]
+"11 ./servo.h
+[; ;./servo.h: 11: void Servo_Init(void);
 [v _Servo_Init `(v ~T0 @X0 0 ef ]
 "12 ./led.h
 [; ;./led.h: 12: void LED_Init(void);
 [v _LED_Init `(v ~T0 @X0 0 ef ]
+"16 ./buttons.h
+[; ;./buttons.h: 16: void ButtonsInit(void);
+[v _ButtonsInit `(v ~T0 @X0 0 ef ]
 "19 ./time_manager.h
 [; ;./time_manager.h: 19: void TIME_Init(uint8_t time_hours, uint8_t time_minutes, uint8_t time_seconds);
 [v _TIME_Init `(v ~T0 @X0 0 ef3`uc`uc`uc ]
-[v F1480 `(v ~T0 @X0 0 t? ]
-"20
-[; ;./time_manager.h: 20: void TIME_SetAlarm(uint8_t alarm_idx, uint8_t hours, uint8_t minutes, uint8_t seconds, alarm_callback_t callback);
-[v _TIME_SetAlarm `(v ~T0 @X0 0 ef5`uc`uc`uc`uc`*F1480 ]
-"12 ./servo.h
-[; ;./servo.h: 12: void Servo_Close(unsigned char servo);
-[v _Servo_Close `(v ~T0 @X0 0 ef1`uc ]
 [v F164 `(v ~T0 @X0 1 tf1`ul ]
 "20 C:\Program Files\Microchip\xc8\v3.10\pic\include/builtins.h
 [v __delay `JF164 ~T0 @X0 0 e ]
 [p i __delay ]
-"13 ./screen.h
-[; ;./screen.h: 13: void LCD_ClearDisplay();
-[v _LCD_ClearDisplay `(v ~T0 @X0 0 e? ]
-"1346 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
-[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 1346: extern volatile unsigned char OPTION_REG __attribute__((address(0x081)));
-[v _OPTION_REG `Vuc ~T0 @X0 0 e@129 ]
-"59
-[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 59: extern volatile unsigned char TMR0 __attribute__((address(0x001)));
-[v _TMR0 `Vuc ~T0 @X0 0 e@1 ]
-"459
-[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 459: extern volatile unsigned char INTCON __attribute__((address(0x00B)));
-[v _INTCON `Vuc ~T0 @X0 0 e@11 ]
 [t ~ __interrupt . k ]
 [t T1 __interrupt ]
-"465
+"465 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 465:     struct {
 [s S20 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S20 . RBIF INTF T0IF RBIE INTE T0IE PEIE GIE ]
@@ -68,21 +89,24 @@ Version 4.0 HI-TECH Software Intermediate Code
 "482
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 482: extern volatile INTCONbits_t INTCONbits __attribute__((address(0x00B)));
 [v _INTCONbits `VS19 ~T0 @X0 0 e@11 ]
-"13 ./servo.h
-[; ;./servo.h: 13: void Servo_Update();
+"59
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 59: extern volatile unsigned char TMR0 __attribute__((address(0x001)));
+[v _TMR0 `Vuc ~T0 @X0 0 e@1 ]
+"14 ./servo.h
+[; ;./servo.h: 14: void Servo_Update();
 [v _Servo_Update `(v ~T0 @X0 0 e? ]
 "17 ./time_manager.h
 [; ;./time_manager.h: 17: void TIME_call_1ms();
 [v _TIME_call_1ms `(v ~T0 @X0 0 e? ]
-"18
+"18 ./buttons.h
+[; ;./buttons.h: 18: void ButtonsUpdate(void);
+[v _ButtonsUpdate `(v ~T0 @X0 0 ef ]
+"18 ./time_manager.h
 [; ;./time_manager.h: 18: void TIME_call_1s();
 [v _TIME_call_1s `(v ~T0 @X0 0 e? ]
-"17 ./screen.h
-[; ;./screen.h: 17: void LCD_DisplayDate(time_t *time);
-[v _LCD_DisplayDate `(v ~T0 @X0 0 ef1`*S142 ]
-"4215 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
-[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4215: extern volatile __bit RE2 __attribute__((address(0x4A)));
-[v _RE2 `Vb ~T0 @X0 0 e@74 ]
+"13 ./servo.h
+[; ;./servo.h: 13: void Servo_Close(unsigned char servo);
+[v _Servo_Close `(v ~T0 @X0 0 ef1`uc ]
 "54 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 54: __asm("INDF equ 00h");
 [; <" INDF equ 00h ;# ">
@@ -320,179 +344,970 @@ Version 4.0 HI-TECH Software Intermediate Code
 "23 ./time_manager.h
 [; ;./time_manager.h: 23: time_t system_time;
 [v _system_time `S142 ~T0 @X0 1 e ]
-"10 main.c
-[; ;main.c: 10: void main(void) {
+"11 main.c
+[; ;main.c: 11: 
 [p x FOSC  =  HS ]
-"11
-[; ;main.c: 11:     LCD_Init();
-[p x WDTE  =  OFF ]
 "12
-[; ;main.c: 12:     Servo_Init();
-[p x PWRTE  =  OFF ]
+[; ;main.c: 12: static system_state_t current_state = STATE_RUNNING;
+[p x WDTE  =  OFF ]
 "13
-[; ;main.c: 13:     LED_Init();
-[p x BOREN  =  ON ]
+[; ;main.c: 13: static uint8_t current_alarm = 0;
+[p x PWRTE  =  OFF ]
 "14
-[; ;main.c: 14: 
+[; ;main.c: 14: static uint8_t temp_hours = 0;
+[p x BOREN  =  ON ]
+"15
+[; ;main.c: 15: static uint8_t temp_minutes = 0;
 [p x LVP  =  OFF ]
-"19
-[; ;main.c: 19:     LCD_String("Entrez 1er");
-[v _first_alarm `(v ~T0 @X0 1 ef ]
+"29
+[; ;main.c: 29: 
+[v _current_state `E1500 ~T0 @X0 1 s ]
+[i _current_state
+. `E1500 0
+]
+"30
+[; ;main.c: 30: void alarm_callback_1() {
+[v _current_alarm `uc ~T0 @X0 1 s ]
+[i _current_alarm
+-> -> 0 `i `uc
+]
+"31
+[; ;main.c: 31:     LCD_SetCursor(1, 0);
+[v _temp_hours `uc ~T0 @X0 1 s ]
+[i _temp_hours
+-> -> 0 `i `uc
+]
+"32
+[; ;main.c: 32:     LCD_String("PILL 1 READY   ");
+[v _temp_minutes `uc ~T0 @X0 1 s ]
+[i _temp_minutes
+-> -> 0 `i `uc
+]
+"33
+[; ;main.c: 33:     Servo_Open(1);
+[v _temp_seconds `uc ~T0 @X0 1 s ]
+[i _temp_seconds
+-> -> 0 `i `uc
+]
+"36
+[; ;main.c: 36:     RE0 = 0;
+[v _servo_timer `uc ~T0 @X0 -> 4 `i s ]
+[i _servo_timer
+:U ..
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+..
+]
+"37
+[; ;main.c: 37:     RC5 = 1;
+[v _servo_open_duration `uc ~T0 @X0 1 s ]
+[i _servo_open_duration
+-> -> 5 `i `uc
+]
+"40
+[; ;main.c: 40: }
+[v _buzzer_timer `uc ~T0 @X0 1 s ]
+[i _buzzer_timer
+-> -> 0 `i `uc
+]
+"41
+[; ;main.c: 41: 
+[v _buzzer_duration `uc ~T0 @X0 1 s ]
+[i _buzzer_duration
+-> -> 5 `i `uc
+]
+"44
+[; ;main.c: 44:     LCD_String("PILL 2 READY   ");
+[v _display_needs_update `uc ~T0 @X0 1 s ]
+[i _display_needs_update
+-> -> 1 `i `uc
+]
+"45
+[; ;main.c: 45:     Servo_Open(2);
+[v _last_displayed_seconds `uc ~T0 @X0 1 s ]
+[i _last_displayed_seconds
+-> -> 255 `i `uc
+]
+"47
+[; ;main.c: 47:     RE1 = 0;
+[v _alarm_callback_1 `(v ~T0 @X0 1 ef ]
 {
-[e :U _first_alarm ]
+[e :U _alarm_callback_1 ]
 [f ]
-"20
-[; ;main.c: 20: 
+"48
+[; ;main.c: 48:     RE0 = 0;
 [e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
-"21
-[; ;main.c: 21: 
+"49
+[; ;main.c: 49:     RC5 = 1;
 [e ( _LCD_String (1 :s 1C ]
-"22
-[; ;main.c: 22:     LCD_SetCursor(1, 0);
+"50
+[; ;main.c: 50:     servo_timer[1] = servo_open_duration;
 [e ( _Servo_Open (1 -> -> 1 `i `uc ]
-"23
-[; ;main.c: 23:     LCD_String("In 10 seconds");
-[e = _RE1 -> -> 1 `i `b ]
-"24
-[; ;main.c: 24: 
+"51
+[; ;main.c: 51:     buzzer_timer = buzzer_duration;
+[e = _RE2 -> -> 1 `i `b ]
+"52
+[; ;main.c: 52: }
+[e = _RE1 -> -> 0 `i `b ]
+"53
+[; ;main.c: 53: 
+[e = _RE0 -> -> 0 `i `b ]
+"54
+[; ;main.c: 54: void alarm_callback_3() {
+[e = _RC5 -> -> 1 `i `b ]
+"55
+[; ;main.c: 55:     LCD_SetCursor(1, 0);
+[e = *U + &U _servo_timer * -> -> -> 0 `i `ui `ux -> -> # *U &U _servo_timer `ui `ux _servo_open_duration ]
+"56
+[; ;main.c: 56:     LCD_String("PILL 3 READY   ");
+[e = _buzzer_timer _buzzer_duration ]
+"57
+[; ;main.c: 57:     Servo_Open(3);
 [e :UE 144 ]
 }
+"59
+[; ;main.c: 59:     RE1 = 0;
+[v _alarm_callback_2 `(v ~T0 @X0 1 ef ]
+{
+[e :U _alarm_callback_2 ]
+[f ]
+"60
+[; ;main.c: 60:     RE0 = 0;
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"61
+[; ;main.c: 61:     RC5 = 1;
+[e ( _LCD_String (1 :s 2C ]
+"62
+[; ;main.c: 62:     servo_timer[2] = servo_open_duration;
+[e ( _Servo_Open (1 -> -> 2 `i `uc ]
+"63
+[; ;main.c: 63:     buzzer_timer = buzzer_duration;
+[e = _RE2 -> -> 1 `i `b ]
+"64
+[; ;main.c: 64: }
+[e = _RE1 -> -> 0 `i `b ]
+"65
+[; ;main.c: 65: 
+[e = _RE0 -> -> 0 `i `b ]
+"66
+[; ;main.c: 66: void alarm_callback_4() {
+[e = _RC5 -> -> 1 `i `b ]
+"67
+[; ;main.c: 67:     LCD_SetCursor(1, 0);
+[e = *U + &U _servo_timer * -> -> -> 1 `i `ui `ux -> -> # *U &U _servo_timer `ui `ux _servo_open_duration ]
+"68
+[; ;main.c: 68:     LCD_String("PILL 4 READY   ");
+[e = _buzzer_timer _buzzer_duration ]
+"69
+[; ;main.c: 69:     Servo_Open(4);
+[e :UE 145 ]
+}
+"71
+[; ;main.c: 71:     RE1 = 0;
+[v _alarm_callback_3 `(v ~T0 @X0 1 ef ]
+{
+[e :U _alarm_callback_3 ]
+[f ]
+"72
+[; ;main.c: 72:     RE0 = 0;
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"73
+[; ;main.c: 73:     RC5 = 1;
+[e ( _LCD_String (1 :s 3C ]
+"74
+[; ;main.c: 74:     servo_timer[3] = servo_open_duration;
+[e ( _Servo_Open (1 -> -> 3 `i `uc ]
+"75
+[; ;main.c: 75:     buzzer_timer = buzzer_duration;
+[e = _RE2 -> -> 1 `i `b ]
+"76
+[; ;main.c: 76: }
+[e = _RE1 -> -> 0 `i `b ]
+"77
+[; ;main.c: 77: 
+[e = _RE0 -> -> 0 `i `b ]
+"78
+[; ;main.c: 78: void UpdateDisplay(void) {
+[e = _RC5 -> -> 1 `i `b ]
+"79
+[; ;main.c: 79:     switch(current_state) {
+[e = *U + &U _servo_timer * -> -> -> 2 `i `ui `ux -> -> # *U &U _servo_timer `ui `ux _servo_open_duration ]
+"80
+[; ;main.c: 80:         case STATE_SETUP_ALARM:
+[e = _buzzer_timer _buzzer_duration ]
+"81
+[; ;main.c: 81:             LCD_ClearDisplay();
+[e :UE 146 ]
+}
+"83
+[; ;main.c: 83:             LCD_String("Setup Alarm ");
+[v _alarm_callback_4 `(v ~T0 @X0 1 ef ]
+{
+[e :U _alarm_callback_4 ]
+[f ]
+"84
+[; ;main.c: 84:             LCD_Char('1' + current_alarm);
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"85
+[; ;main.c: 85:             LCD_SetCursor(1, 0);
+[e ( _LCD_String (1 :s 4C ]
+"86
+[; ;main.c: 86:             LCD_String("Press NEXT");
+[e ( _Servo_Open (1 -> -> 4 `i `uc ]
+"87
+[; ;main.c: 87:             break;
+[e = _RE2 -> -> 1 `i `b ]
+"88
+[; ;main.c: 88: 
+[e = _RE1 -> -> 0 `i `b ]
+"89
+[; ;main.c: 89:         case STATE_SETUP_HOURS:
+[e = _RE0 -> -> 0 `i `b ]
+"90
+[; ;main.c: 90:             LCD_SetCursor(0, 0);
+[e = _RC5 -> -> 1 `i `b ]
+"91
+[; ;main.c: 91:             LCD_String("Set Hours:      ");
+[e = *U + &U _servo_timer * -> -> -> 3 `i `ui `ux -> -> # *U &U _servo_timer `ui `ux _servo_open_duration ]
+"92
+[; ;main.c: 92:             LCD_SetCursor(1, 0);
+[e = _buzzer_timer _buzzer_duration ]
+"93
+[; ;main.c: 93:             LCD_Number2Digit(temp_hours);
+[e :UE 147 ]
+}
+"95
+[; ;main.c: 95:             break;
+[v _UpdateDisplay `(v ~T0 @X0 1 ef ]
+{
+[e :U _UpdateDisplay ]
+[f ]
+"96
+[; ;main.c: 96: 
+[e $U 150  ]
+{
+"97
+[; ;main.c: 97:         case STATE_SETUP_MINUTES:
+[e :U 151 ]
+"98
+[; ;main.c: 98:             LCD_SetCursor(0, 0);
+[e ( _LCD_ClearDisplay ..  ]
+"99
+[; ;main.c: 99:             LCD_String("Set Minutes:    ");
+[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"100
+[; ;main.c: 100:             LCD_SetCursor(1, 0);
+[e ( _LCD_String (1 :s 5C ]
+"101
+[; ;main.c: 101:             LCD_Number2Digit(temp_hours);
+[e ( _LCD_Char (1 -> + -> 49 `ui -> _current_alarm `ui `uc ]
+"102
+[; ;main.c: 102:             LCD_Char(':');
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"103
+[; ;main.c: 103:             LCD_Number2Digit(temp_minutes);
+[e ( _LCD_String (1 :s 6C ]
+"104
+[; ;main.c: 104:             LCD_String(":--        ");
+[e $U 149  ]
+"106
+[; ;main.c: 106: 
+[e :U 152 ]
+"107
+[; ;main.c: 107:         case STATE_SETUP_SECONDS:
+[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"108
+[; ;main.c: 108:             LCD_SetCursor(0, 0);
+[e ( _LCD_String (1 :s 7C ]
+"109
+[; ;main.c: 109:             LCD_String("Set Seconds:    ");
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"110
+[; ;main.c: 110:             LCD_SetCursor(1, 0);
+[e ( _LCD_Number2Digit (1 _temp_hours ]
+"111
+[; ;main.c: 111:             LCD_Number2Digit(temp_hours);
+[e ( _LCD_String (1 :s 8C ]
+"112
+[; ;main.c: 112:             LCD_Char(':');
+[e $U 149  ]
+"114
+[; ;main.c: 114:             LCD_Char(':');
+[e :U 153 ]
+"115
+[; ;main.c: 115:             LCD_Number2Digit(temp_seconds);
+[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"116
+[; ;main.c: 116:             LCD_String("        ");
+[e ( _LCD_String (1 :s 9C ]
+"117
+[; ;main.c: 117:             break;
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"118
+[; ;main.c: 118: 
+[e ( _LCD_Number2Digit (1 _temp_hours ]
+"119
+[; ;main.c: 119:         case STATE_RUNNING:
+[e ( _LCD_Char (1 -> -> 58 `ui `uc ]
+"120
+[; ;main.c: 120: 
+[e ( _LCD_Number2Digit (1 _temp_minutes ]
+"121
+[; ;main.c: 121:             if(last_displayed_seconds != system_time.seconds) {
+[e ( _LCD_String (1 :s 10C ]
+"122
+[; ;main.c: 122:                 LCD_SetCursor(0, 0);
+[e $U 149  ]
+"124
+[; ;main.c: 124: 
+[e :U 154 ]
+"125
+[; ;main.c: 125: 
+[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"126
+[; ;main.c: 126:                 uint8_t alarm_active = 0;
+[e ( _LCD_String (1 :s 11C ]
+"127
+[; ;main.c: 127:                 for(uint8_t i = 0; i < 4; i++) {
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"128
+[; ;main.c: 128:                     if(servo_timer[i] > 0) {
+[e ( _LCD_Number2Digit (1 _temp_hours ]
+"129
+[; ;main.c: 129:                         alarm_active = 1;
+[e ( _LCD_Char (1 -> -> 58 `ui `uc ]
+"130
+[; ;main.c: 130:                         break;
+[e ( _LCD_Number2Digit (1 _temp_minutes ]
+"131
+[; ;main.c: 131:                     }
+[e ( _LCD_Char (1 -> -> 58 `ui `uc ]
+"132
+[; ;main.c: 132:                 }
+[e ( _LCD_Number2Digit (1 _temp_seconds ]
+"133
+[; ;main.c: 133: 
+[e ( _LCD_String (1 :s 12C ]
+"134
+[; ;main.c: 134: 
+[e $U 149  ]
+"136
+[; ;main.c: 136:                     LCD_SetCursor(1, 0);
+[e :U 155 ]
+"138
+[; ;main.c: 138:                 }
+[e $ ! != -> _last_displayed_seconds `i -> . _system_time 2 `i 156  ]
+{
+"139
+[; ;main.c: 139: 
+[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"140
+[; ;main.c: 140:                 last_displayed_seconds = system_time.seconds;
+[e ( _LCD_DisplayDate (1 &U _system_time ]
+"143
+[; ;main.c: 143:     }
+[v _alarm_active `uc ~T0 @X0 1 a ]
+[e = _alarm_active -> -> 0 `i `uc ]
+"144
+[; ;main.c: 144: }
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 4 `i 157  ]
+[e $U 158  ]
+[e :U 157 ]
+{
+"145
+[; ;main.c: 145: 
+[e $ ! > -> *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux `i -> 0 `i 160  ]
+{
+"146
+[; ;main.c: 146: void ProcessButtons(void) {
+[e = _alarm_active -> -> 1 `i `uc ]
+"147
+[; ;main.c: 147:     if(ButtonIsPressed(2)) {
+[e $U 158  ]
+"148
+[; ;main.c: 148:         switch(current_state) {
+}
+[e :U 160 ]
+"149
+[; ;main.c: 149:             case STATE_RUNNING:
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 4 `i 157  ]
+[e :U 158 ]
+}
+"152
+[; ;main.c: 152:                 temp_hours = system_time.hours;
+[e $ ! ! != -> _alarm_active `i -> 0 `i 161  ]
+{
+"153
+[; ;main.c: 153:                 temp_minutes = system_time.minutes;
+[e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"154
+[; ;main.c: 154:                 temp_seconds = system_time.seconds;
+[e ( _LCD_String (1 :s 13C ]
+"155
+[; ;main.c: 155:                 RE0 = 1;
+}
+[e :U 161 ]
+"157
+[; ;main.c: 157:                 RE2 = 0;
+[e = _last_displayed_seconds . _system_time 2 ]
+"158
+[; ;main.c: 158:                 display_needs_update = 1;
+}
+[e :U 156 ]
+"159
+[; ;main.c: 159:                 break;
+[e $U 149  ]
+"160
+[; ;main.c: 160: 
+}
+[e $U 149  ]
+[e :U 150 ]
+[e [\ -> _current_state `ui , $ -> . `E1500 1 `ui 151
+ , $ -> . `E1500 2 `ui 152
+ , $ -> . `E1500 3 `ui 153
+ , $ -> . `E1500 4 `ui 154
+ , $ -> . `E1500 0 `ui 155
+ 149 ]
+[e :U 149 ]
+"161
+[; ;main.c: 161:             case STATE_SETUP_ALARM:
+[e :UE 148 ]
+}
+"163
+[; ;main.c: 163:                 display_needs_update = 1;
+[v _ProcessButtons `(v ~T0 @X0 1 ef ]
+{
+[e :U _ProcessButtons ]
+[f ]
+"164
+[; ;main.c: 164:                 break;
+[e $ ! != ( _ButtonIsPressed (1 -> 2 `i -> 0 `i 163  ]
+{
+"165
+[; ;main.c: 165: 
+[e $U 165  ]
+{
+"166
+[; ;main.c: 166:             case STATE_SETUP_HOURS:
+[e :U 166 ]
+"167
+[; ;main.c: 167:                 current_state = STATE_SETUP_MINUTES;
+[e = _current_state . `E1500 1 ]
+"168
+[; ;main.c: 168:                 display_needs_update = 1;
+[e = _current_alarm -> -> 0 `i `uc ]
+"169
+[; ;main.c: 169:                 break;
+[e = _temp_hours . _system_time 0 ]
+"170
+[; ;main.c: 170: 
+[e = _temp_minutes . _system_time 1 ]
+"171
+[; ;main.c: 171:             case STATE_SETUP_MINUTES:
+[e = _temp_seconds . _system_time 2 ]
+"172
+[; ;main.c: 172:                 current_state = STATE_SETUP_SECONDS;
+[e = _RE0 -> -> 1 `i `b ]
+"173
+[; ;main.c: 173:                 display_needs_update = 1;
+[e = _RE1 -> -> 0 `i `b ]
+"174
+[; ;main.c: 174:                 break;
+[e = _RE2 -> -> 0 `i `b ]
+"175
+[; ;main.c: 175: 
+[e = _display_needs_update -> -> 1 `i `uc ]
+"176
+[; ;main.c: 176:             case STATE_SETUP_SECONDS:
+[e $U 164  ]
+"178
+[; ;main.c: 178:                 alarm_callback_t callbacks[] = {alarm_callback_1, alarm_callback_2,
+[e :U 167 ]
+"179
+[; ;main.c: 179:                                                alarm_callback_3, alarm_callback_4};
+[e = _current_state . `E1500 2 ]
+"180
+[; ;main.c: 180:                 TIME_SetAlarm(current_alarm, temp_hours, temp_minutes,
+[e = _display_needs_update -> -> 1 `i `uc ]
+"181
+[; ;main.c: 181:                             temp_seconds, callbacks[current_alarm]);
+[e $U 164  ]
+"183
+[; ;main.c: 183:                 current_alarm++;
+[e :U 168 ]
+"184
+[; ;main.c: 184:                 if(current_alarm >= 4) {
+[e = _current_state . `E1500 3 ]
+"185
+[; ;main.c: 185: 
+[e = _display_needs_update -> -> 1 `i `uc ]
+"186
+[; ;main.c: 186:                     current_state = STATE_RUNNING;
+[e $U 164  ]
+"188
+[; ;main.c: 188:                     RE1 = 1;
+[e :U 169 ]
+"189
+[; ;main.c: 189:                     RE2 = 0;
+[e = _current_state . `E1500 4 ]
+"190
+[; ;main.c: 190:                     last_displayed_seconds = 0xFF;
+[e = _display_needs_update -> -> 1 `i `uc ]
+"191
+[; ;main.c: 191:                 } else {
+[e $U 164  ]
+"193
+[; ;main.c: 193:                     current_state = STATE_SETUP_ALARM;
+[e :U 170 ]
+[v F1526 `*F1527 ~T0 @X0 -> 4 `i s ]
+[i F1526
+:U ..
+"195
+[; ;main.c: 195:                     temp_minutes = system_time.minutes;
+&U _alarm_callback_1
+&U _alarm_callback_2
+&U _alarm_callback_3
+&U _alarm_callback_4
+..
+]
+[v _callbacks `*F1533 ~T0 @X0 -> 4 `i a ]
+[e = _callbacks F1526 ]
+"197
+[; ;main.c: 197:                 }
+[e ( _TIME_SetAlarm (4 , , , , _current_alarm _temp_hours _temp_minutes _temp_seconds *U + &U _callbacks * -> _current_alarm `ux -> -> # *U &U _callbacks `ui `ux ]
+"200
+[; ;main.c: 200:         }
+[e ++ _current_alarm -> -> 1 `i `uc ]
+"201
+[; ;main.c: 201:     }
+[e $ ! >= -> _current_alarm `i -> 4 `i 171  ]
+{
+"203
+[; ;main.c: 203:     if(ButtonIsPressed(0)) {
+[e = _current_state . `E1500 0 ]
+"204
+[; ;main.c: 204:         switch(current_state) {
+[e = _RE0 -> -> 0 `i `b ]
+"205
+[; ;main.c: 205:             case STATE_SETUP_HOURS:
+[e = _RE1 -> -> 1 `i `b ]
+"206
+[; ;main.c: 206:                 temp_hours = (temp_hours + 1) % 24;
+[e = _RE2 -> -> 0 `i `b ]
+"207
+[; ;main.c: 207:                 display_needs_update = 1;
+[e = _last_displayed_seconds -> -> 255 `i `uc ]
+"208
+[; ;main.c: 208:                 break;
+}
+[e $U 172  ]
+[e :U 171 ]
+{
+"210
+[; ;main.c: 210:             case STATE_SETUP_MINUTES:
+[e = _current_state . `E1500 1 ]
+"211
+[; ;main.c: 211:                 temp_minutes = (temp_minutes + 1) % 60;
+[e = _temp_hours . _system_time 0 ]
+"212
+[; ;main.c: 212:                 display_needs_update = 1;
+[e = _temp_minutes . _system_time 1 ]
+"213
+[; ;main.c: 213:                 break;
+[e = _temp_seconds . _system_time 2 ]
+"214
+[; ;main.c: 214: 
+}
+[e :U 172 ]
+"215
+[; ;main.c: 215:             case STATE_SETUP_SECONDS:
+[e = _display_needs_update -> -> 1 `i `uc ]
+"216
+[; ;main.c: 216:                 temp_seconds = (temp_seconds + 1) % 60;
+[e $U 164  ]
+"217
+[; ;main.c: 217:                 display_needs_update = 1;
+}
+[e $U 164  ]
+[e :U 165 ]
+[e [\ -> _current_state `ui , $ -> . `E1500 0 `ui 166
+ , $ -> . `E1500 1 `ui 167
+ , $ -> . `E1500 2 `ui 168
+ , $ -> . `E1500 3 `ui 169
+ , $ -> . `E1500 4 `ui 170
+ 164 ]
+[e :U 164 ]
+"218
+[; ;main.c: 218:                 break;
+}
+[e :U 163 ]
+"220
+[; ;main.c: 220:     }
+[e $ ! != ( _ButtonIsPressed (1 -> 0 `i -> 0 `i 173  ]
+{
+"221
+[; ;main.c: 221: 
+[e $U 175  ]
+{
+"222
+[; ;main.c: 222:     if(ButtonIsPressed(1)) {
+[e :U 176 ]
+"223
+[; ;main.c: 223:         switch(current_state) {
+[e = _temp_hours -> % + -> _temp_hours `i -> 1 `i -> 24 `i `uc ]
+"224
+[; ;main.c: 224:             case STATE_SETUP_HOURS:
+[e = _display_needs_update -> -> 1 `i `uc ]
+"225
+[; ;main.c: 225:                 if(temp_hours == 0) temp_hours = 23;
+[e $U 174  ]
+"227
+[; ;main.c: 227:                 display_needs_update = 1;
+[e :U 177 ]
+"228
+[; ;main.c: 228:                 break;
+[e = _temp_minutes -> % + -> _temp_minutes `i -> 1 `i -> 60 `i `uc ]
+"229
+[; ;main.c: 229: 
+[e = _display_needs_update -> -> 1 `i `uc ]
+"230
+[; ;main.c: 230:             case STATE_SETUP_MINUTES:
+[e $U 174  ]
+"232
+[; ;main.c: 232:                 else temp_minutes--;
+[e :U 178 ]
+"233
+[; ;main.c: 233:                 display_needs_update = 1;
+[e = _temp_seconds -> % + -> _temp_seconds `i -> 1 `i -> 60 `i `uc ]
+"234
+[; ;main.c: 234:                 break;
+[e = _display_needs_update -> -> 1 `i `uc ]
+"235
+[; ;main.c: 235: 
+[e $U 174  ]
+"236
+[; ;main.c: 236:             case STATE_SETUP_SECONDS:
+}
+[e $U 174  ]
+[e :U 175 ]
+[e [\ -> _current_state `ui , $ -> . `E1500 2 `ui 176
+ , $ -> . `E1500 3 `ui 177
+ , $ -> . `E1500 4 `ui 178
+ 174 ]
+[e :U 174 ]
+"237
+[; ;main.c: 237:                 if(temp_seconds == 0) temp_seconds = 59;
+}
+[e :U 173 ]
+"239
+[; ;main.c: 239:                 display_needs_update = 1;
+[e $ ! != ( _ButtonIsPressed (1 -> 1 `i -> 0 `i 179  ]
+{
+"240
+[; ;main.c: 240:                 break;
+[e $U 181  ]
+{
+"241
+[; ;main.c: 241:         }
+[e :U 182 ]
+"242
+[; ;main.c: 242:     }
+[e $ ! == -> _temp_hours `i -> 0 `i 183  ]
+[e = _temp_hours -> -> 23 `i `uc ]
+[e $U 184  ]
+"243
+[; ;main.c: 243: }
+[e :U 183 ]
+[e -- _temp_hours -> -> 1 `i `uc ]
+[e :U 184 ]
+"244
+[; ;main.c: 244: 
+[e = _display_needs_update -> -> 1 `i `uc ]
+"245
+[; ;main.c: 245: void main(void) {
+[e $U 180  ]
+"247
+[; ;main.c: 247:     TRISC5 = 0;
+[e :U 185 ]
+"248
+[; ;main.c: 248:     RC5 = 0;
+[e $ ! == -> _temp_minutes `i -> 0 `i 186  ]
+[e = _temp_minutes -> -> 59 `i `uc ]
+[e $U 187  ]
+"249
+[; ;main.c: 249: 
+[e :U 186 ]
+[e -- _temp_minutes -> -> 1 `i `uc ]
+[e :U 187 ]
+"250
+[; ;main.c: 250:     LCD_Init();
+[e = _display_needs_update -> -> 1 `i `uc ]
+"251
+[; ;main.c: 251:     Servo_Init();
+[e $U 180  ]
+"253
+[; ;main.c: 253:     ButtonsInit();
+[e :U 188 ]
+"254
+[; ;main.c: 254: 
+[e $ ! == -> _temp_seconds `i -> 0 `i 189  ]
+[e = _temp_seconds -> -> 59 `i `uc ]
+[e $U 190  ]
+"255
+[; ;main.c: 255: 
+[e :U 189 ]
+[e -- _temp_seconds -> -> 1 `i `uc ]
+[e :U 190 ]
+"256
+[; ;main.c: 256:     TIME_Init(9, 30, 0);
+[e = _display_needs_update -> -> 1 `i `uc ]
+"257
+[e $U 180  ]
+"258
+}
+[e $U 180  ]
+[e :U 181 ]
+[e [\ -> _current_state `ui , $ -> . `E1500 2 `ui 182
+ , $ -> . `E1500 3 `ui 185
+ , $ -> . `E1500 4 `ui 188
+ 180 ]
+[e :U 180 ]
+"259
+}
+[e :U 179 ]
+"260
+[e :UE 162 ]
+}
 [v $root$_main `(v ~T0 @X0 0 e ]
-"26
-[; ;main.c: 26:     Servo_Close(1);
+"262
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"27
-[; ;main.c: 27:     Servo_Close(2);
+"264
+[e = _TRISC5 -> -> 0 `i `b ]
+"265
+[e = _RC5 -> -> 0 `i `b ]
+"267
 [e ( _LCD_Init ..  ]
-"28
-[; ;main.c: 28:     Servo_Close(3);
+"268
 [e ( _Servo_Init ..  ]
-"29
-[; ;main.c: 29:     Servo_Close(4);
+"269
 [e ( _LED_Init ..  ]
-"31
-[; ;main.c: 31:     _delay((unsigned long)((500)*(20000000/4000.0)));
+"270
+[e ( _ButtonsInit ..  ]
+"273
 [e ( _TIME_Init (3 , , -> -> 9 `i `uc -> -> 30 `i `uc -> -> 0 `i `uc ]
-"32
-[; ;main.c: 32:     LCD_ClearDisplay();
-[e ( _TIME_SetAlarm (4 , , , , -> -> 0 `i `uc -> -> 9 `i `uc -> -> 30 `i `uc -> -> 10 `i `uc &U _first_alarm ]
-"34
-[; ;main.c: 34: 
+"284
+[; ;main.c: 284:     LCD_SetCursor(0, 0);
 [e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
-"35
-[; ;main.c: 35:     while(1) {
-[e ( _LCD_String (1 :s 2C ]
-"38
-[; ;main.c: 38: 
+"285
+[; ;main.c: 285:     LCD_String("Pill System");
+[e ( _LCD_String (1 :s 14C ]
+"286
+[; ;main.c: 286:     LCD_SetCursor(1, 0);
 [e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
-"39
-[; ;main.c: 39: static void SetupTimer0(void) {
-[e ( _LCD_String (1 :s 3C ]
-"42
-[; ;main.c: 42:     INTCON = 0xA0;
-[e ( _Servo_Close (1 -> -> 1 `i `uc ]
-"43
-[; ;main.c: 43: }
-[e ( _Servo_Close (1 -> -> 2 `i `uc ]
-"44
-[; ;main.c: 44: 
-[e ( _Servo_Close (1 -> -> 3 `i `uc ]
-"45
-[; ;main.c: 45: 
-[e ( _Servo_Close (1 -> -> 4 `i `uc ]
-"47
-[; ;main.c: 47: 
-[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
-"48
-[; ;main.c: 48: void __attribute__((picinterrupt(("")))) ISR(void) {
-[e ( _LCD_ClearDisplay ..  ]
-"51
-[; ;main.c: 51:         INTCONbits.T0IF = 0;
-[e :U 147 ]
+"287
+[; ;main.c: 287:     LCD_String("Press NEXT");
+[e ( _LCD_String (1 :s 15C ]
+"289
+[; ;main.c: 289:     RE1 = 1;
+[e = _RE1 -> -> 1 `i `b ]
+"291
+[; ;main.c: 291:     while(1) {
+[e :U 193 ]
 {
-"52
-[; ;main.c: 52: 
-}
-[e :U 146 ]
-[e $U 147  ]
-[e :U 148 ]
-"53
-[; ;main.c: 53: 
-[e :UE 145 ]
-}
-"55
-[; ;main.c: 55:         TIME_call_1ms();
-[v _SetupTimer0 `(v ~T0 @X0 1 sf ]
+"292
+[; ;main.c: 292:         ProcessButtons();
+[e ( _ProcessButtons ..  ]
+"294
+[; ;main.c: 294:         if(display_needs_update) {
+[e $ ! != -> _display_needs_update `i -> 0 `i 195  ]
 {
-[e :U _SetupTimer0 ]
-[f ]
-"56
-[; ;main.c: 56: 
-[e = _OPTION_REG -> -> 132 `i `uc ]
-"57
-[; ;main.c: 57: 
-[e = _TMR0 -> -> 100 `i `uc ]
-"58
-[; ;main.c: 58:         if(--second_counter == 0){
-[e = _INTCON -> -> 160 `i `uc ]
-"59
-[; ;main.c: 59:             TIME_call_1s();
-[e :UE 149 ]
+"295
+[; ;main.c: 295:             UpdateDisplay();
+[e ( _UpdateDisplay ..  ]
+"296
+[; ;main.c: 296:             display_needs_update = 0;
+[e = _display_needs_update -> -> 0 `i `uc ]
+"297
+[; ;main.c: 297:         }
 }
-"62
-[; ;main.c: 62:             LCD_DisplayDate(&system_time);
+[e :U 195 ]
+"299
+[; ;main.c: 299:         _delay((unsigned long)((10)*(20000000/4000.0)));
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
+"300
+[; ;main.c: 300:     }
+}
+[e :U 192 ]
+[e $U 193  ]
+[e :U 194 ]
+"301
+[; ;main.c: 301: }
+[e :UE 191 ]
+}
+"303
+[; ;main.c: 303: static int second_counter = 1000;
 [v _second_counter `i ~T0 @X0 1 s ]
 [i _second_counter
 -> 1000 `i
 ]
 [v $root$_ISR `(v ~T0 @X0 0 e ]
-"64
-[; ;main.c: 64:             RE2 = !RE2;
+"305
+[; ;main.c: 305: void __attribute__((picinterrupt(("")))) ISR(void) {
 [v _ISR `(v ~T1 @X0 1 ef ]
 {
 [e :U _ISR ]
 [f ]
-"65
-[; ;main.c: 65: 
-[e $ ! != -> . . _INTCONbits 0 2 `i -> 0 `i 151  ]
+"306
+[; ;main.c: 306:     if(INTCONbits.T0IF) {
+[e $ ! != -> . . _INTCONbits 0 2 `i -> 0 `i 197  ]
 {
-"66
-[; ;main.c: 66: 
+"307
+[; ;main.c: 307:         TMR0 = 100;
 [e = _TMR0 -> -> 100 `i `uc ]
-"67
-[; ;main.c: 67:             second_counter = 1000;
+"308
+[; ;main.c: 308:         INTCONbits.T0IF = 0;
 [e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"70
-[; ;main.c: 70:     }
+"310
+[; ;main.c: 310:         Servo_Update();
 [e ( _Servo_Update ..  ]
-"71
-[; ;main.c: 71: }
+"311
+[; ;main.c: 311:         TIME_call_1ms();
 [e ( _TIME_call_1ms ..  ]
-"74
-[e $ ! == =- _second_counter -> 1 `i -> 0 `i 152  ]
+"312
+[; ;main.c: 312:         ButtonsUpdate();
+[e ( _ButtonsUpdate ..  ]
+"314
+[; ;main.c: 314:         if(--second_counter == 0) {
+[e $ ! == =- _second_counter -> 1 `i -> 0 `i 198  ]
 {
-"75
+"315
+[; ;main.c: 315:             TIME_call_1s();
 [e ( _TIME_call_1s ..  ]
-"77
-[e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
-"78
-[e ( _LCD_DisplayDate (1 &U _system_time ]
-"80
-[e = _RE2 ! _RE2 ]
-"83
+"318
+[; ;main.c: 318:             if(buzzer_timer > 0) {
+[e $ ! > -> _buzzer_timer `i -> 0 `i 199  ]
+{
+"319
+[; ;main.c: 319:                 buzzer_timer--;
+[e -- _buzzer_timer -> -> 1 `i `uc ]
+"320
+[; ;main.c: 320:                 if(buzzer_timer == 0) {
+[e $ ! == -> _buzzer_timer `i -> 0 `i 200  ]
+{
+"321
+[; ;main.c: 321:                     RC5 = 0;
+[e = _RC5 -> -> 0 `i `b ]
+"322
+[; ;main.c: 322:                 }
+}
+[e :U 200 ]
+"323
+[; ;main.c: 323:             }
+}
+[e :U 199 ]
+"326
+[; ;main.c: 326:             for(uint8_t i = 0; i < 4; i++) {
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 4 `i 201  ]
+[e $U 202  ]
+[e :U 201 ]
+{
+"327
+[; ;main.c: 327:                 if(servo_timer[i] > 0) {
+[e $ ! > -> *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux `i -> 0 `i 204  ]
+{
+"328
+[; ;main.c: 328:                     servo_timer[i]--;
+[e -- *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux -> -> 1 `i `uc ]
+"329
+[; ;main.c: 329:                     if(servo_timer[i] == 0) {
+[e $ ! == -> *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux `i -> 0 `i 205  ]
+{
+"330
+[; ;main.c: 330:                         Servo_Close(i + 1);
+[e ( _Servo_Close (1 -> + -> _i `i -> 1 `i `uc ]
+"332
+[; ;main.c: 332:                         if(current_state == STATE_RUNNING) {
+[e $ ! == -> _current_state `ui -> . `E1500 0 `ui 206  ]
+{
+"333
+[; ;main.c: 333:                             RE2 = 0;
+[e = _RE2 -> -> 0 `i `b ]
+"334
+[; ;main.c: 334:                             RE1 = 1;
+[e = _RE1 -> -> 1 `i `b ]
+"335
+[; ;main.c: 335:                             RE0 = 0;
+[e = _RE0 -> -> 0 `i `b ]
+"336
+[; ;main.c: 336:                         }
+}
+[e :U 206 ]
+"337
+[; ;main.c: 337:                     }
+}
+[e :U 205 ]
+"338
+[; ;main.c: 338:                 }
+}
+[e :U 204 ]
+"339
+[; ;main.c: 339:             }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 4 `i 201  ]
+[e :U 202 ]
+}
+"341
+[; ;main.c: 341:             if(current_state == STATE_RUNNING) {
+[e $ ! == -> _current_state `ui -> . `E1500 0 `ui 207  ]
+{
+"342
+[; ;main.c: 342:                 display_needs_update = 1;
+[e = _display_needs_update -> -> 1 `i `uc ]
+"343
+[; ;main.c: 343:             }
+}
+[e :U 207 ]
+"345
+[; ;main.c: 345:             second_counter = 1000;
 [e = _second_counter -> 1000 `i ]
-"84
+"346
+[; ;main.c: 346:         }
 }
-[e :U 152 ]
-"86
+[e :U 198 ]
+"347
+[; ;main.c: 347:     }
 }
-[e :U 151 ]
-"87
-[e :UE 150 ]
+[e :U 197 ]
+"348
+[; ;main.c: 348: }
+[e :UE 196 ]
 }
-[a 3C 73 110 32 49 48 32 115 101 99 111 110 100 115 0 ]
-[a 2C 69 110 116 114 101 122 32 49 101 114 0 ]
-[a 1C 79 80 69 78 32 49 0 ]
+[a 14C 80 105 108 108 32 83 121 115 116 101 109 0 ]
+[a 6C 80 114 101 115 115 32 78 69 88 84 0 ]
+[a 15C 80 114 101 115 115 32 78 69 88 84 0 ]
+[a 5C 83 101 116 117 112 32 65 108 97 114 109 32 0 ]
+[a 4C 80 73 76 76 32 52 32 82 69 65 68 89 32 32 32 0 ]
+[a 3C 80 73 76 76 32 51 32 82 69 65 68 89 32 32 32 0 ]
+[a 2C 80 73 76 76 32 50 32 82 69 65 68 89 32 32 32 0 ]
+[a 1C 80 73 76 76 32 49 32 82 69 65 68 89 32 32 32 0 ]
+[a 9C 83 101 116 32 77 105 110 117 116 101 115 58 32 32 32 32 0 ]
+[a 11C 83 101 116 32 83 101 99 111 110 100 115 58 32 32 32 32 0 ]
+[a 7C 83 101 116 32 72 111 117 114 115 58 32 32 32 32 32 32 0 ]
+[a 8C 58 45 45 58 45 45 32 32 32 32 32 32 32 32 0 ]
+[a 10C 58 45 45 32 32 32 32 32 32 32 32 0 ]
+[a 13C 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 0 ]
+[a 12C 32 32 32 32 32 32 32 32 0 ]

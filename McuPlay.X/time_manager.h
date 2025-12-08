@@ -23,4 +23,3 @@ void TIME_SetAlarm(uint8_t alarm_idx, uint8_t hours, uint8_t minutes, uint8_t se
 time_t system_time;
 
 #endif
-

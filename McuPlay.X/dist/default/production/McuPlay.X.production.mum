@@ -1,7 +1,7 @@
 
 16F887 Memory Summary:
-    Program space        used   808h (  2056) of  2000h words   ( 25.1%)
-    Data space           used    56h (    86) of   170h bytes   ( 23.4%)
+    Program space        used   CE5h (  3301) of  2000h words   ( 40.3%)
+    Data space           used    78h (   120) of   170h bytes   ( 32.6%)
     EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
     Configuration bits   used     1h (     1) of     2h words   ( 50.0%)
     ID Location space    used     0h (     0) of     4h bytes   (  0.0%)

@@ -2,12 +2,20 @@
 
 void LED_Init(void)
 {
-    // Set LED pins as outputs
+    // Make RE0..RE2 outputs
     TRISE0 = 0;
     TRISE1 = 0;
     TRISE2 = 0;
-    
-    // Turn all LEDs off initially
+
+    // Ensure digital on PORTE (ANSELE not present on some devices; ignore if not)
+#ifdef ANSEL
+    ANSEL = 0x00;
+#endif
+#ifdef ANSELH
+    ANSELH = 0x00;
+#endif
+
+    // Turn off LEDs
     LED_BLUE = 0;
     LED_GREEN = 0;
     LED_RED = 0;
