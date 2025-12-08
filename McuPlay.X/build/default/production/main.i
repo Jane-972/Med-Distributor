@@ -3025,16 +3025,7 @@ void main(void) {
 
 
     TIME_Init(9, 30, 0);
-
-    Servo_Close(1);
-    _delay((unsigned long)((500)*(20000000/4000.0)));
-    Servo_Close(2);
-    _delay((unsigned long)((500)*(20000000/4000.0)));
-    Servo_Close(3);
-    _delay((unsigned long)((500)*(20000000/4000.0)));
-    Servo_Close(4);
-    _delay((unsigned long)((500)*(20000000/4000.0)));
-
+# 284 "main.c"
     LCD_SetCursor(0, 0);
     LCD_String("Pill System");
     LCD_SetCursor(1, 0);

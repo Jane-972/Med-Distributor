@@ -4,9 +4,9 @@
 #include <xc.h>
 #include "config.h"
 
-#define SERVO_MIN 50   
-#define SERVO_MAX 100 
-#define FRAME_PERIOD 1000
+#define SERVO_MIN 1
+#define SERVO_MAX 2
+#define FRAME_PERIOD 20
 
 void Servo_Init(void);
 void Servo_Open(unsigned char servo);

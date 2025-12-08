@@ -3,6 +3,9 @@
 #include <pic16f887.h>
 
 #define NUM_SERVOS 4
+//#define SERVO_MIN 50   
+//#define SERVO_MAX 100 
+//#define FRAME_PERIOD 1000
 
 static volatile unsigned int servo_positions[NUM_SERVOS] = {SERVO_MIN, SERVO_MIN, SERVO_MIN, SERVO_MIN};
 static volatile unsigned char frame_counter = 0;

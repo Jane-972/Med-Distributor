@@ -271,16 +271,7 @@ void main(void) {
     
     // Initialize with current time
     TIME_Init(9, 30, 0);
-    
-    Servo_Close(1);
-    __delay_ms(500);
-    Servo_Close(2);
-    __delay_ms(500);
-    Servo_Close(3);
-    __delay_ms(500);
-    Servo_Close(4);
-    __delay_ms(500);
-    
+     
     LCD_SetCursor(0, 0);
     LCD_String("Pill System");
     LCD_SetCursor(1, 0);

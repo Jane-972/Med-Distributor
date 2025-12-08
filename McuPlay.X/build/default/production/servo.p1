@@ -1,9 +1,9 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"10 servo.c
-[; ;servo.c: 10: static void SetupPins(void);
+"13 servo.c
+[; ;servo.c: 13: static void SetupPins(void);
 [v _SetupPins `(v ~T0 @X0 0 sf ]
-"11
-[; ;servo.c: 11: static void SetupTimer0(void);
+"14
+[; ;servo.c: 14: static void SetupTimer0(void);
 [v _SetupTimer0 `(v ~T0 @X0 0 sf ]
 "4458 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 4458: extern volatile __bit TRISC2 __attribute__((address(0x43A)));
@@ -278,220 +278,220 @@ Version 4.0 HI-TECH Software Intermediate Code
 "3546
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 3546: __asm("EECON2 equ 018Dh");
 [; <" EECON2 equ 018Dh ;# ">
-"7 servo.c
-[; ;servo.c: 7: static volatile unsigned int servo_positions[4] = {50, 50, 50, 50};
+"10 servo.c
+[; ;servo.c: 10: static volatile unsigned int servo_positions[4] = {1, 1, 1, 1};
 [v _servo_positions `Vui ~T0 @X0 -> 4 `i s ]
 [i _servo_positions
 :U ..
--> -> 50 `i `ui
--> -> 50 `i `ui
--> -> 50 `i `ui
--> -> 50 `i `ui
+-> -> 1 `i `ui
+-> -> 1 `i `ui
+-> -> 1 `i `ui
+-> -> 1 `i `ui
 ..
 ]
-"8
-[; ;servo.c: 8: static volatile unsigned char frame_counter = 0;
+"11
+[; ;servo.c: 11: static volatile unsigned char frame_counter = 0;
 [v _frame_counter `Vuc ~T0 @X0 1 s ]
 [i _frame_counter
 -> -> 0 `i `uc
 ]
-"13
-[; ;servo.c: 13: void Servo_Init(void) {
+"16
+[; ;servo.c: 16: void Servo_Init(void) {
 [v _Servo_Init `(v ~T0 @X0 1 ef ]
 {
 [e :U _Servo_Init ]
 [f ]
-"14
-[; ;servo.c: 14:     SetupPins();
+"17
+[; ;servo.c: 17:     SetupPins();
 [e ( _SetupPins ..  ]
-"15
-[; ;servo.c: 15:     SetupTimer0();
+"18
+[; ;servo.c: 18:     SetupTimer0();
 [e ( _SetupTimer0 ..  ]
-"16
-[; ;servo.c: 16: }
+"19
+[; ;servo.c: 19: }
 [e :UE 142 ]
 }
-"18
-[; ;servo.c: 18: void SetServoPosition(unsigned char servo, unsigned int position) {
+"21
+[; ;servo.c: 21: void SetServoPosition(unsigned char servo, unsigned int position) {
 [v _SetServoPosition `(v ~T0 @X0 1 ef2`uc`ui ]
 {
 [e :U _SetServoPosition ]
 [v _servo `uc ~T0 @X0 1 r1 ]
 [v _position `ui ~T0 @X0 1 r2 ]
 [f ]
-"19
-[; ;servo.c: 19:     if (servo >= 1 && servo <= 4) {
+"22
+[; ;servo.c: 22:     if (servo >= 1 && servo <= 4) {
 [e $ ! && >= -> _servo `i -> 1 `i <= -> _servo `i -> 4 `i 144  ]
 {
-"20
-[; ;servo.c: 20:         if (position < 50) position = 50;
-[e $ ! < _position -> -> 50 `i `ui 145  ]
-[e = _position -> -> 50 `i `ui ]
-[e :U 145 ]
-"21
-[; ;servo.c: 21:         if (position > 100) position = 100;
-[e $ ! > _position -> -> 100 `i `ui 146  ]
-[e = _position -> -> 100 `i `ui ]
-[e :U 146 ]
-"22
-[; ;servo.c: 22:         servo_positions[servo - 1] = position;
-[e = *U + &U _servo_positions * -> -> - -> _servo `i -> 1 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux _position ]
 "23
-[; ;servo.c: 23:     }
+[; ;servo.c: 23:         if (position < 1) position = 1;
+[e $ ! < _position -> -> 1 `i `ui 145  ]
+[e = _position -> -> 1 `i `ui ]
+[e :U 145 ]
+"24
+[; ;servo.c: 24:         if (position > 2) position = 2;
+[e $ ! > _position -> -> 2 `i `ui 146  ]
+[e = _position -> -> 2 `i `ui ]
+[e :U 146 ]
+"25
+[; ;servo.c: 25:         servo_positions[servo - 1] = position;
+[e = *U + &U _servo_positions * -> -> - -> _servo `i -> 1 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux _position ]
+"26
+[; ;servo.c: 26:     }
 }
 [e :U 144 ]
-"24
-[; ;servo.c: 24: }
+"27
+[; ;servo.c: 27: }
 [e :UE 143 ]
 }
-"26
-[; ;servo.c: 26: void Servo_Open(unsigned char servo) {
+"29
+[; ;servo.c: 29: void Servo_Open(unsigned char servo) {
 [v _Servo_Open `(v ~T0 @X0 1 ef1`uc ]
 {
 [e :U _Servo_Open ]
 [v _servo `uc ~T0 @X0 1 r1 ]
 [f ]
-"27
-[; ;servo.c: 27:     SetServoPosition(servo, 100);
-[e ( _SetServoPosition (2 , _servo -> -> 100 `i `ui ]
-"28
-[; ;servo.c: 28: }
+"30
+[; ;servo.c: 30:     SetServoPosition(servo, 2);
+[e ( _SetServoPosition (2 , _servo -> -> 2 `i `ui ]
+"31
+[; ;servo.c: 31: }
 [e :UE 147 ]
 }
-"30
-[; ;servo.c: 30: void Servo_Close(unsigned char servo) {
+"33
+[; ;servo.c: 33: void Servo_Close(unsigned char servo) {
 [v _Servo_Close `(v ~T0 @X0 1 ef1`uc ]
 {
 [e :U _Servo_Close ]
 [v _servo `uc ~T0 @X0 1 r1 ]
 [f ]
-"31
-[; ;servo.c: 31:     SetServoPosition(servo, 50);
-[e ( _SetServoPosition (2 , _servo -> -> 50 `i `ui ]
-"32
-[; ;servo.c: 32: }
+"34
+[; ;servo.c: 34:     SetServoPosition(servo, 1);
+[e ( _SetServoPosition (2 , _servo -> -> 1 `i `ui ]
+"35
+[; ;servo.c: 35: }
 [e :UE 148 ]
 }
-"34
-[; ;servo.c: 34: static void SetupPins(void) {
+"37
+[; ;servo.c: 37: static void SetupPins(void) {
 [v _SetupPins `(v ~T0 @X0 1 sf ]
 {
 [e :U _SetupPins ]
 [f ]
-"35
-[; ;servo.c: 35:     TRISC2 = 0;
-[e = _TRISC2 -> -> 0 `i `b ]
-"36
-[; ;servo.c: 36:     TRISD5 = 0;
-[e = _TRISD5 -> -> 0 `i `b ]
-"37
-[; ;servo.c: 37:     TRISD6 = 0;
-[e = _TRISD6 -> -> 0 `i `b ]
 "38
-[; ;servo.c: 38:     TRISD7 = 0;
-[e = _TRISD7 -> -> 0 `i `b ]
+[; ;servo.c: 38:     TRISC2 = 0;
+[e = _TRISC2 -> -> 0 `i `b ]
+"39
+[; ;servo.c: 39:     TRISD5 = 0;
+[e = _TRISD5 -> -> 0 `i `b ]
 "40
-[; ;servo.c: 40:     RC2 = 0;
-[e = _RC2 -> -> 0 `i `b ]
+[; ;servo.c: 40:     TRISD6 = 0;
+[e = _TRISD6 -> -> 0 `i `b ]
 "41
-[; ;servo.c: 41:     RD5 = 0;
-[e = _RD5 -> -> 0 `i `b ]
-"42
-[; ;servo.c: 42:     RD6 = 0;
-[e = _RD6 -> -> 0 `i `b ]
+[; ;servo.c: 41:     TRISD7 = 0;
+[e = _TRISD7 -> -> 0 `i `b ]
 "43
-[; ;servo.c: 43:     RD7 = 0;
-[e = _RD7 -> -> 0 `i `b ]
+[; ;servo.c: 43:     RC2 = 0;
+[e = _RC2 -> -> 0 `i `b ]
+"44
+[; ;servo.c: 44:     RD5 = 0;
+[e = _RD5 -> -> 0 `i `b ]
 "45
-[; ;servo.c: 45:     ANSEL = 0x00;
-[e = _ANSEL -> -> 0 `i `uc ]
+[; ;servo.c: 45:     RD6 = 0;
+[e = _RD6 -> -> 0 `i `b ]
 "46
-[; ;servo.c: 46:     ANSELH = 0x00;
+[; ;servo.c: 46:     RD7 = 0;
+[e = _RD7 -> -> 0 `i `b ]
+"48
+[; ;servo.c: 48:     ANSEL = 0x00;
+[e = _ANSEL -> -> 0 `i `uc ]
+"49
+[; ;servo.c: 49:     ANSELH = 0x00;
 [e = _ANSELH -> -> 0 `i `uc ]
-"47
-[; ;servo.c: 47: }
+"50
+[; ;servo.c: 50: }
 [e :UE 149 ]
 }
-"49
-[; ;servo.c: 49: static void SetupTimer0(void) {
+"52
+[; ;servo.c: 52: static void SetupTimer0(void) {
 [v _SetupTimer0 `(v ~T0 @X0 1 sf ]
 {
 [e :U _SetupTimer0 ]
 [f ]
-"50
-[; ;servo.c: 50:     OPTION_REG = 0x84;
-[e = _OPTION_REG -> -> 132 `i `uc ]
-"51
-[; ;servo.c: 51:     TMR0 = 100;
-[e = _TMR0 -> -> 100 `i `uc ]
-"52
-[; ;servo.c: 52:     INTCON = 0xA0;
-[e = _INTCON -> -> 160 `i `uc ]
 "53
-[; ;servo.c: 53: }
+[; ;servo.c: 53:     OPTION_REG = 0x84;
+[e = _OPTION_REG -> -> 132 `i `uc ]
+"54
+[; ;servo.c: 54:     TMR0 = 100;
+[e = _TMR0 -> -> 100 `i `uc ]
+"55
+[; ;servo.c: 55:     INTCON = 0xA0;
+[e = _INTCON -> -> 160 `i `uc ]
+"56
+[; ;servo.c: 56: }
 [e :UE 150 ]
 }
-"55
-[; ;servo.c: 55: void Servo_Update(void) {
+"58
+[; ;servo.c: 58: void Servo_Update(void) {
 [v _Servo_Update `(v ~T0 @X0 1 ef ]
 {
 [e :U _Servo_Update ]
 [f ]
-"56
-[; ;servo.c: 56:     frame_counter++;
-[e ++ _frame_counter -> -> 1 `i `Vuc ]
-"57
-[; ;servo.c: 57:     if (frame_counter >= 1000) {
-[e $ ! >= -> _frame_counter `i -> 1000 `i 152  ]
-{
-"58
-[; ;servo.c: 58:         frame_counter = 0;
-[e = _frame_counter -> -> 0 `i `uc ]
 "59
-[; ;servo.c: 59:     }
+[; ;servo.c: 59:     frame_counter++;
+[e ++ _frame_counter -> -> 1 `i `Vuc ]
+"60
+[; ;servo.c: 60:     if (frame_counter >= 20) {
+[e $ ! >= -> _frame_counter `i -> 20 `i 152  ]
+{
+"61
+[; ;servo.c: 61:         frame_counter = 0;
+[e = _frame_counter -> -> 0 `i `uc ]
+"62
+[; ;servo.c: 62:     }
 }
 [e :U 152 ]
-"62
-[; ;servo.c: 62:     if (frame_counter == 0) {
+"65
+[; ;servo.c: 65:     if (frame_counter == 0) {
 [e $ ! == -> _frame_counter `i -> 0 `i 153  ]
 {
-"63
-[; ;servo.c: 63:         RC2 = 1;
-[e = _RC2 -> -> 1 `i `b ]
-"64
-[; ;servo.c: 64:         RD5 = 1;
-[e = _RD5 -> -> 1 `i `b ]
-"65
-[; ;servo.c: 65:         RD6 = 1;
-[e = _RD6 -> -> 1 `i `b ]
 "66
-[; ;servo.c: 66:         RD7 = 1;
-[e = _RD7 -> -> 1 `i `b ]
+[; ;servo.c: 66:         RC2 = 1;
+[e = _RC2 -> -> 1 `i `b ]
 "67
-[; ;servo.c: 67:     }
+[; ;servo.c: 67:         RD5 = 1;
+[e = _RD5 -> -> 1 `i `b ]
+"68
+[; ;servo.c: 68:         RD6 = 1;
+[e = _RD6 -> -> 1 `i `b ]
+"69
+[; ;servo.c: 69:         RD7 = 1;
+[e = _RD7 -> -> 1 `i `b ]
+"70
+[; ;servo.c: 70:     }
 }
 [e :U 153 ]
-"69
-[; ;servo.c: 69:     if (frame_counter == servo_positions[0]) RC2 = 0;
+"72
+[; ;servo.c: 72:     if (frame_counter == servo_positions[0]) RC2 = 0;
 [e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 0 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 154  ]
 [e = _RC2 -> -> 0 `i `b ]
 [e :U 154 ]
-"70
-[; ;servo.c: 70:     if (frame_counter == servo_positions[1]) RD5 = 0;
+"73
+[; ;servo.c: 73:     if (frame_counter == servo_positions[1]) RD5 = 0;
 [e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 1 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 155  ]
 [e = _RD5 -> -> 0 `i `b ]
 [e :U 155 ]
-"71
-[; ;servo.c: 71:     if (frame_counter == servo_positions[2]) RD6 = 0;
+"74
+[; ;servo.c: 74:     if (frame_counter == servo_positions[2]) RD6 = 0;
 [e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 2 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 156  ]
 [e = _RD6 -> -> 0 `i `b ]
 [e :U 156 ]
-"72
-[; ;servo.c: 72:     if (frame_counter == servo_positions[3]) RD7 = 0;
+"75
+[; ;servo.c: 75:     if (frame_counter == servo_positions[3]) RD7 = 0;
 [e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 3 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 157  ]
 [e = _RD7 -> -> 0 `i `b ]
 [e :U 157 ]
-"73
-[; ;servo.c: 73: }
+"76
+[; ;servo.c: 76: }
 [e :UE 151 ]
 }

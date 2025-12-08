@@ -2688,7 +2688,10 @@ void Servo_Update();
 
 
 
-static volatile unsigned int servo_positions[4] = {50, 50, 50, 50};
+
+
+
+static volatile unsigned int servo_positions[4] = {1, 1, 1, 1};
 static volatile unsigned char frame_counter = 0;
 
 static void SetupPins(void);
@@ -2701,18 +2704,18 @@ void Servo_Init(void) {
 
 void SetServoPosition(unsigned char servo, unsigned int position) {
     if (servo >= 1 && servo <= 4) {
-        if (position < 50) position = 50;
-        if (position > 100) position = 100;
+        if (position < 1) position = 1;
+        if (position > 2) position = 2;
         servo_positions[servo - 1] = position;
     }
 }
 
 void Servo_Open(unsigned char servo) {
-    SetServoPosition(servo, 100);
+    SetServoPosition(servo, 2);
 }
 
 void Servo_Close(unsigned char servo) {
-    SetServoPosition(servo, 50);
+    SetServoPosition(servo, 1);
 }
 
 static void SetupPins(void) {
@@ -2738,7 +2741,7 @@ static void SetupTimer0(void) {
 
 void Servo_Update(void) {
     frame_counter++;
-    if (frame_counter >= 1000) {
+    if (frame_counter >= 20) {
         frame_counter = 0;
     }
 

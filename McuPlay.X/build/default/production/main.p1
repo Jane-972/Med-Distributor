@@ -68,9 +68,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 "19 ./time_manager.h
 [; ;./time_manager.h: 19: void TIME_Init(uint8_t time_hours, uint8_t time_minutes, uint8_t time_seconds);
 [v _TIME_Init `(v ~T0 @X0 0 ef3`uc`uc`uc ]
-"13 ./servo.h
-[; ;./servo.h: 13: void Servo_Close(unsigned char servo);
-[v _Servo_Close `(v ~T0 @X0 0 ef1`uc ]
 [v F164 `(v ~T0 @X0 1 tf1`ul ]
 "20 C:\Program Files\Microchip\xc8\v3.10\pic\include/builtins.h
 [v __delay `JF164 ~T0 @X0 0 e ]
@@ -107,6 +104,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "18 ./time_manager.h
 [; ;./time_manager.h: 18: void TIME_call_1s();
 [v _TIME_call_1s `(v ~T0 @X0 0 e? ]
+"13 ./servo.h
+[; ;./servo.h: 13: void Servo_Close(unsigned char servo);
+[v _Servo_Close `(v ~T0 @X0 0 ef1`uc ]
 "54 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 54: __asm("INDF equ 00h");
 [; <" INDF equ 00h ;# ">
@@ -1069,10 +1069,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 256:     TIME_Init(9, 30, 0);
 [e = _display_needs_update -> -> 1 `i `uc ]
 "257
-[; ;main.c: 257: 
 [e $U 180  ]
 "258
-[; ;main.c: 258:     Servo_Close(1);
 }
 [e $U 180  ]
 [e :U 181 ]
@@ -1082,177 +1080,143 @@ Version 4.0 HI-TECH Software Intermediate Code
  180 ]
 [e :U 180 ]
 "259
-[; ;main.c: 259:     _delay((unsigned long)((500)*(20000000/4000.0)));
 }
 [e :U 179 ]
 "260
-[; ;main.c: 260:     Servo_Close(2);
 [e :UE 162 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
 "262
-[; ;main.c: 262:     Servo_Close(3);
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
 "264
-[; ;main.c: 264:     Servo_Close(4);
 [e = _TRISC5 -> -> 0 `i `b ]
 "265
-[; ;main.c: 265:     _delay((unsigned long)((500)*(20000000/4000.0)));
 [e = _RC5 -> -> 0 `i `b ]
 "267
-[; ;main.c: 267:     LCD_SetCursor(0, 0);
 [e ( _LCD_Init ..  ]
 "268
-[; ;main.c: 268:     LCD_String("Pill System");
 [e ( _Servo_Init ..  ]
 "269
-[; ;main.c: 269:     LCD_SetCursor(1, 0);
 [e ( _LED_Init ..  ]
 "270
-[; ;main.c: 270:     LCD_String("Press NEXT");
 [e ( _ButtonsInit ..  ]
 "273
-[; ;main.c: 273: 
 [e ( _TIME_Init (3 , , -> -> 9 `i `uc -> -> 30 `i `uc -> -> 0 `i `uc ]
-"275
-[; ;main.c: 275:         ProcessButtons();
-[e ( _Servo_Close (1 -> -> 1 `i `uc ]
-"276
-[; ;main.c: 276: 
-[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
-"277
-[; ;main.c: 277:         if(display_needs_update) {
-[e ( _Servo_Close (1 -> -> 2 `i `uc ]
-"278
-[; ;main.c: 278:             UpdateDisplay();
-[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
-"279
-[; ;main.c: 279:             display_needs_update = 0;
-[e ( _Servo_Close (1 -> -> 3 `i `uc ]
-"280
-[; ;main.c: 280:         }
-[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
-"281
-[; ;main.c: 281: 
-[e ( _Servo_Close (1 -> -> 4 `i `uc ]
-"282
-[; ;main.c: 282:         _delay((unsigned long)((10)*(20000000/4000.0)));
-[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
 "284
-[; ;main.c: 284: }
+[; ;main.c: 284:     LCD_SetCursor(0, 0);
 [e ( _LCD_SetCursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
 "285
-[; ;main.c: 285: 
+[; ;main.c: 285:     LCD_String("Pill System");
 [e ( _LCD_String (1 :s 14C ]
 "286
-[; ;main.c: 286: static int second_counter = 1000;
+[; ;main.c: 286:     LCD_SetCursor(1, 0);
 [e ( _LCD_SetCursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
 "287
-[; ;main.c: 287: 
+[; ;main.c: 287:     LCD_String("Press NEXT");
 [e ( _LCD_String (1 :s 15C ]
 "289
-[; ;main.c: 289:     if(INTCONbits.T0IF) {
+[; ;main.c: 289:     RE1 = 1;
 [e = _RE1 -> -> 1 `i `b ]
 "291
-[; ;main.c: 291:         INTCONbits.T0IF = 0;
+[; ;main.c: 291:     while(1) {
 [e :U 193 ]
 {
 "292
-[; ;main.c: 292: 
+[; ;main.c: 292:         ProcessButtons();
 [e ( _ProcessButtons ..  ]
 "294
-[; ;main.c: 294:         TIME_call_1ms();
+[; ;main.c: 294:         if(display_needs_update) {
 [e $ ! != -> _display_needs_update `i -> 0 `i 195  ]
 {
 "295
-[; ;main.c: 295:         ButtonsUpdate();
+[; ;main.c: 295:             UpdateDisplay();
 [e ( _UpdateDisplay ..  ]
 "296
-[; ;main.c: 296: 
+[; ;main.c: 296:             display_needs_update = 0;
 [e = _display_needs_update -> -> 0 `i `uc ]
 "297
-[; ;main.c: 297:         if(--second_counter == 0) {
+[; ;main.c: 297:         }
 }
 [e :U 195 ]
 "299
-[; ;main.c: 299: 
+[; ;main.c: 299:         _delay((unsigned long)((10)*(20000000/4000.0)));
 [e ( __delay (1 -> * -> -> 10 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
 "300
-[; ;main.c: 300: 
+[; ;main.c: 300:     }
 }
 [e :U 192 ]
 [e $U 193  ]
 [e :U 194 ]
 "301
-[; ;main.c: 301:             if(buzzer_timer > 0) {
+[; ;main.c: 301: }
 [e :UE 191 ]
 }
 "303
-[; ;main.c: 303:                 if(buzzer_timer == 0) {
+[; ;main.c: 303: static int second_counter = 1000;
 [v _second_counter `i ~T0 @X0 1 s ]
 [i _second_counter
 -> 1000 `i
 ]
 [v $root$_ISR `(v ~T0 @X0 0 e ]
 "305
-[; ;main.c: 305:                 }
+[; ;main.c: 305: void __attribute__((picinterrupt(("")))) ISR(void) {
 [v _ISR `(v ~T1 @X0 1 ef ]
 {
 [e :U _ISR ]
 [f ]
 "306
-[; ;main.c: 306:             }
+[; ;main.c: 306:     if(INTCONbits.T0IF) {
 [e $ ! != -> . . _INTCONbits 0 2 `i -> 0 `i 197  ]
 {
 "307
-[; ;main.c: 307: 
+[; ;main.c: 307:         TMR0 = 100;
 [e = _TMR0 -> -> 100 `i `uc ]
 "308
-[; ;main.c: 308: 
+[; ;main.c: 308:         INTCONbits.T0IF = 0;
 [e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
 "310
-[; ;main.c: 310:                 if(servo_timer[i] > 0) {
+[; ;main.c: 310:         Servo_Update();
 [e ( _Servo_Update ..  ]
 "311
-[; ;main.c: 311:                     servo_timer[i]--;
+[; ;main.c: 311:         TIME_call_1ms();
 [e ( _TIME_call_1ms ..  ]
 "312
-[; ;main.c: 312:                     if(servo_timer[i] == 0) {
+[; ;main.c: 312:         ButtonsUpdate();
 [e ( _ButtonsUpdate ..  ]
 "314
-[; ;main.c: 314: 
+[; ;main.c: 314:         if(--second_counter == 0) {
 [e $ ! == =- _second_counter -> 1 `i -> 0 `i 198  ]
 {
 "315
-[; ;main.c: 315:                         if(current_state == STATE_RUNNING) {
+[; ;main.c: 315:             TIME_call_1s();
 [e ( _TIME_call_1s ..  ]
 "318
-[; ;main.c: 318:                             RE0 = 0;
+[; ;main.c: 318:             if(buzzer_timer > 0) {
 [e $ ! > -> _buzzer_timer `i -> 0 `i 199  ]
 {
 "319
-[; ;main.c: 319:                         }
+[; ;main.c: 319:                 buzzer_timer--;
 [e -- _buzzer_timer -> -> 1 `i `uc ]
 "320
-[; ;main.c: 320:                     }
+[; ;main.c: 320:                 if(buzzer_timer == 0) {
 [e $ ! == -> _buzzer_timer `i -> 0 `i 200  ]
 {
 "321
-[; ;main.c: 321:                 }
+[; ;main.c: 321:                     RC5 = 0;
 [e = _RC5 -> -> 0 `i `b ]
 "322
-[; ;main.c: 322:             }
+[; ;main.c: 322:                 }
 }
 [e :U 200 ]
 "323
-[; ;main.c: 323: 
+[; ;main.c: 323:             }
 }
 [e :U 199 ]
 "326
-[; ;main.c: 326:             }
+[; ;main.c: 326:             for(uint8_t i = 0; i < 4; i++) {
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
@@ -1261,60 +1225,75 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 201 ]
 {
 "327
-[; ;main.c: 327: 
+[; ;main.c: 327:                 if(servo_timer[i] > 0) {
 [e $ ! > -> *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux `i -> 0 `i 204  ]
 {
 "328
-[; ;main.c: 328:             second_counter = 1000;
+[; ;main.c: 328:                     servo_timer[i]--;
 [e -- *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux -> -> 1 `i `uc ]
 "329
-[; ;main.c: 329:         }
+[; ;main.c: 329:                     if(servo_timer[i] == 0) {
 [e $ ! == -> *U + &U _servo_timer * -> _i `ux -> -> # *U &U _servo_timer `ui `ux `i -> 0 `i 205  ]
 {
 "330
-[; ;main.c: 330:     }
+[; ;main.c: 330:                         Servo_Close(i + 1);
 [e ( _Servo_Close (1 -> + -> _i `i -> 1 `i `uc ]
 "332
+[; ;main.c: 332:                         if(current_state == STATE_RUNNING) {
 [e $ ! == -> _current_state `ui -> . `E1500 0 `ui 206  ]
 {
 "333
+[; ;main.c: 333:                             RE2 = 0;
 [e = _RE2 -> -> 0 `i `b ]
 "334
+[; ;main.c: 334:                             RE1 = 1;
 [e = _RE1 -> -> 1 `i `b ]
 "335
+[; ;main.c: 335:                             RE0 = 0;
 [e = _RE0 -> -> 0 `i `b ]
 "336
+[; ;main.c: 336:                         }
 }
 [e :U 206 ]
 "337
+[; ;main.c: 337:                     }
 }
 [e :U 205 ]
 "338
+[; ;main.c: 338:                 }
 }
 [e :U 204 ]
 "339
+[; ;main.c: 339:             }
 }
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 4 `i 201  ]
 [e :U 202 ]
 }
 "341
+[; ;main.c: 341:             if(current_state == STATE_RUNNING) {
 [e $ ! == -> _current_state `ui -> . `E1500 0 `ui 207  ]
 {
 "342
+[; ;main.c: 342:                 display_needs_update = 1;
 [e = _display_needs_update -> -> 1 `i `uc ]
 "343
+[; ;main.c: 343:             }
 }
 [e :U 207 ]
 "345
+[; ;main.c: 345:             second_counter = 1000;
 [e = _second_counter -> 1000 `i ]
 "346
+[; ;main.c: 346:         }
 }
 [e :U 198 ]
 "347
+[; ;main.c: 347:     }
 }
 [e :U 197 ]
 "348
+[; ;main.c: 348: }
 [e :UE 196 ]
 }
 [a 14C 80 105 108 108 32 83 121 115 116 101 109 0 ]
