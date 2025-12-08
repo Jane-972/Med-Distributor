@@ -10,7 +10,6 @@
       <itemPath>screen.h</itemPath>
       <itemPath>config.h</itemPath>
       <itemPath>led.h</itemPath>
-      <itemPath>Rtc.h</itemPath>
       <itemPath>buttons.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
@@ -32,7 +31,6 @@
       <itemPath>time_manager.c</itemPath>
       <itemPath>led.c</itemPath>
       <itemPath>buttons.c</itemPath>
-      <itemPath>rtc.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

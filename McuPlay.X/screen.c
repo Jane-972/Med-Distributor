@@ -87,4 +87,3 @@ void LCD_SetCursor(unsigned char row, unsigned char col) {
     address = (row == 0) ? 0x80 : 0xC0;
     LCD_Command(address + col);
 }
-

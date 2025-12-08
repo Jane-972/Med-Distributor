@@ -279,14 +279,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f887.h: 3546: __asm("EECON2 equ 018Dh");
 [; <" EECON2 equ 018Dh ;# ">
 "7 servo.c
-[; ;servo.c: 7: static volatile unsigned int servo_positions[4] = {1, 1, 1, 1};
+[; ;servo.c: 7: static volatile unsigned int servo_positions[4] = {50, 50, 50, 50};
 [v _servo_positions `Vui ~T0 @X0 -> 4 `i s ]
 [i _servo_positions
 :U ..
--> -> 1 `i `ui
--> -> 1 `i `ui
--> -> 1 `i `ui
--> -> 1 `i `ui
+-> -> 50 `i `ui
+-> -> 50 `i `ui
+-> -> 50 `i `ui
+-> -> 50 `i `ui
 ..
 ]
 "8
@@ -324,14 +324,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e $ ! && >= -> _servo `i -> 1 `i <= -> _servo `i -> 4 `i 144  ]
 {
 "20
-[; ;servo.c: 20:         if (position < 1) position = 1;
-[e $ ! < _position -> -> 1 `i `ui 145  ]
-[e = _position -> -> 1 `i `ui ]
+[; ;servo.c: 20:         if (position < 50) position = 50;
+[e $ ! < _position -> -> 50 `i `ui 145  ]
+[e = _position -> -> 50 `i `ui ]
 [e :U 145 ]
 "21
-[; ;servo.c: 21:         if (position > 2) position = 2;
-[e $ ! > _position -> -> 2 `i `ui 146  ]
-[e = _position -> -> 2 `i `ui ]
+[; ;servo.c: 21:         if (position > 100) position = 100;
+[e $ ! > _position -> -> 100 `i `ui 146  ]
+[e = _position -> -> 100 `i `ui ]
 [e :U 146 ]
 "22
 [; ;servo.c: 22:         servo_positions[servo - 1] = position;
@@ -352,8 +352,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _servo `uc ~T0 @X0 1 r1 ]
 [f ]
 "27
-[; ;servo.c: 27:     SetServoPosition(servo, 2);
-[e ( _SetServoPosition (2 , _servo -> -> 2 `i `ui ]
+[; ;servo.c: 27:     SetServoPosition(servo, 100);
+[e ( _SetServoPosition (2 , _servo -> -> 100 `i `ui ]
 "28
 [; ;servo.c: 28: }
 [e :UE 147 ]
@@ -366,8 +366,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _servo `uc ~T0 @X0 1 r1 ]
 [f ]
 "31
-[; ;servo.c: 31:     SetServoPosition(servo, 1);
-[e ( _SetServoPosition (2 , _servo -> -> 1 `i `ui ]
+[; ;servo.c: 31:     SetServoPosition(servo, 50);
+[e ( _SetServoPosition (2 , _servo -> -> 50 `i `ui ]
 "32
 [; ;servo.c: 32: }
 [e :UE 148 ]
@@ -438,21 +438,60 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U _Servo_Update ]
 [f ]
 "56
-[; ;servo.c: 56:     frame_counter = (frame_counter + 1) % 20;
-[e = _frame_counter -> % + -> _frame_counter `i -> 1 `i -> 20 `i `uc ]
+[; ;servo.c: 56:     frame_counter++;
+[e ++ _frame_counter -> -> 1 `i `Vuc ]
+"57
+[; ;servo.c: 57:     if (frame_counter >= 1000) {
+[e $ ! >= -> _frame_counter `i -> 1000 `i 152  ]
+{
 "58
-[; ;servo.c: 58:     RC2 = (frame_counter < servo_positions[0]);
-[e = _RC2 < -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 0 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux ]
+[; ;servo.c: 58:         frame_counter = 0;
+[e = _frame_counter -> -> 0 `i `uc ]
 "59
-[; ;servo.c: 59:     RD5 = (frame_counter < servo_positions[1]);
-[e = _RD5 < -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 1 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux ]
-"60
-[; ;servo.c: 60:     RD6 = (frame_counter < servo_positions[2]);
-[e = _RD6 < -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 2 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux ]
-"61
-[; ;servo.c: 61:     RD7 = (frame_counter < servo_positions[3]);
-[e = _RD7 < -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 3 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux ]
+[; ;servo.c: 59:     }
+}
+[e :U 152 ]
 "62
-[; ;servo.c: 62: }
+[; ;servo.c: 62:     if (frame_counter == 0) {
+[e $ ! == -> _frame_counter `i -> 0 `i 153  ]
+{
+"63
+[; ;servo.c: 63:         RC2 = 1;
+[e = _RC2 -> -> 1 `i `b ]
+"64
+[; ;servo.c: 64:         RD5 = 1;
+[e = _RD5 -> -> 1 `i `b ]
+"65
+[; ;servo.c: 65:         RD6 = 1;
+[e = _RD6 -> -> 1 `i `b ]
+"66
+[; ;servo.c: 66:         RD7 = 1;
+[e = _RD7 -> -> 1 `i `b ]
+"67
+[; ;servo.c: 67:     }
+}
+[e :U 153 ]
+"69
+[; ;servo.c: 69:     if (frame_counter == servo_positions[0]) RC2 = 0;
+[e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 0 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 154  ]
+[e = _RC2 -> -> 0 `i `b ]
+[e :U 154 ]
+"70
+[; ;servo.c: 70:     if (frame_counter == servo_positions[1]) RD5 = 0;
+[e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 1 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 155  ]
+[e = _RD5 -> -> 0 `i `b ]
+[e :U 155 ]
+"71
+[; ;servo.c: 71:     if (frame_counter == servo_positions[2]) RD6 = 0;
+[e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 2 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 156  ]
+[e = _RD6 -> -> 0 `i `b ]
+[e :U 156 ]
+"72
+[; ;servo.c: 72:     if (frame_counter == servo_positions[3]) RD7 = 0;
+[e $ ! == -> _frame_counter `ui *U + &U _servo_positions * -> -> -> 3 `i `ui `ux -> -> # *U &U _servo_positions `ui `ux 157  ]
+[e = _RD7 -> -> 0 `i `b ]
+[e :U 157 ]
+"73
+[; ;servo.c: 73: }
 [e :UE 151 ]
 }

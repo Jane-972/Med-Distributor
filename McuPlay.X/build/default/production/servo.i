@@ -2677,6 +2677,7 @@ extern __bank0 __bit __timeout;
 
 
 
+
 void Servo_Init(void);
 void Servo_Open(unsigned char servo);
 void Servo_Close(unsigned char servo);
@@ -2687,7 +2688,7 @@ void Servo_Update();
 
 
 
-static volatile unsigned int servo_positions[4] = {1, 1, 1, 1};
+static volatile unsigned int servo_positions[4] = {50, 50, 50, 50};
 static volatile unsigned char frame_counter = 0;
 
 static void SetupPins(void);
@@ -2700,18 +2701,18 @@ void Servo_Init(void) {
 
 void SetServoPosition(unsigned char servo, unsigned int position) {
     if (servo >= 1 && servo <= 4) {
-        if (position < 1) position = 1;
-        if (position > 2) position = 2;
+        if (position < 50) position = 50;
+        if (position > 100) position = 100;
         servo_positions[servo - 1] = position;
     }
 }
 
 void Servo_Open(unsigned char servo) {
-    SetServoPosition(servo, 2);
+    SetServoPosition(servo, 100);
 }
 
 void Servo_Close(unsigned char servo) {
-    SetServoPosition(servo, 1);
+    SetServoPosition(servo, 50);
 }
 
 static void SetupPins(void) {
@@ -2736,10 +2737,21 @@ static void SetupTimer0(void) {
 }
 
 void Servo_Update(void) {
-    frame_counter = (frame_counter + 1) % 20;
+    frame_counter++;
+    if (frame_counter >= 1000) {
+        frame_counter = 0;
+    }
 
-    RC2 = (frame_counter < servo_positions[0]);
-    RD5 = (frame_counter < servo_positions[1]);
-    RD6 = (frame_counter < servo_positions[2]);
-    RD7 = (frame_counter < servo_positions[3]);
+
+    if (frame_counter == 0) {
+        RC2 = 1;
+        RD5 = 1;
+        RD6 = 1;
+        RD7 = 1;
+    }
+
+    if (frame_counter == servo_positions[0]) RC2 = 0;
+    if (frame_counter == servo_positions[1]) RD5 = 0;
+    if (frame_counter == servo_positions[2]) RD6 = 0;
+    if (frame_counter == servo_positions[3]) RD7 = 0;
 }

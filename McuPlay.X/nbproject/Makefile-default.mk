@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=main.c screen.c servo.c time.c time_manager.c led.c buttons.c rtc.c
+SOURCEFILES_QUOTED_IF_SPACED=main.c screen.c servo.c time.c time_manager.c led.c buttons.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/main.p1 ${OBJECTDIR}/screen.p1 ${OBJECTDIR}/servo.p1 ${OBJECTDIR}/time.p1 ${OBJECTDIR}/time_manager.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/buttons.p1 ${OBJECTDIR}/rtc.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/main.p1.d ${OBJECTDIR}/screen.p1.d ${OBJECTDIR}/servo.p1.d ${OBJECTDIR}/time.p1.d ${OBJECTDIR}/time_manager.p1.d ${OBJECTDIR}/led.p1.d ${OBJECTDIR}/buttons.p1.d ${OBJECTDIR}/rtc.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/main.p1 ${OBJECTDIR}/screen.p1 ${OBJECTDIR}/servo.p1 ${OBJECTDIR}/time.p1 ${OBJECTDIR}/time_manager.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/buttons.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/main.p1.d ${OBJECTDIR}/screen.p1.d ${OBJECTDIR}/servo.p1.d ${OBJECTDIR}/time.p1.d ${OBJECTDIR}/time_manager.p1.d ${OBJECTDIR}/led.p1.d ${OBJECTDIR}/buttons.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/main.p1 ${OBJECTDIR}/screen.p1 ${OBJECTDIR}/servo.p1 ${OBJECTDIR}/time.p1 ${OBJECTDIR}/time_manager.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/buttons.p1 ${OBJECTDIR}/rtc.p1
+OBJECTFILES=${OBJECTDIR}/main.p1 ${OBJECTDIR}/screen.p1 ${OBJECTDIR}/servo.p1 ${OBJECTDIR}/time.p1 ${OBJECTDIR}/time_manager.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/buttons.p1
 
 # Source Files
-SOURCEFILES=main.c screen.c servo.c time.c time_manager.c led.c buttons.c rtc.c
+SOURCEFILES=main.c screen.c servo.c time.c time_manager.c led.c buttons.c
 
 
 
@@ -144,14 +144,6 @@ ${OBJECTDIR}/buttons.p1: buttons.c  nbproject/Makefile-${CND_CONF}.mk
 	@-${MV} ${OBJECTDIR}/buttons.d ${OBJECTDIR}/buttons.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/buttons.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
-${OBJECTDIR}/rtc.p1: rtc.c  nbproject/Makefile-${CND_CONF}.mk 
-	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/rtc.p1.d 
-	@${RM} ${OBJECTDIR}/rtc.p1 
-	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/rtc.p1 rtc.c 
-	@-${MV} ${OBJECTDIR}/rtc.d ${OBJECTDIR}/rtc.p1.d 
-	@${FIXDEPS} ${OBJECTDIR}/rtc.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
-	
 else
 ${OBJECTDIR}/main.p1: main.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -208,14 +200,6 @@ ${OBJECTDIR}/buttons.p1: buttons.c  nbproject/Makefile-${CND_CONF}.mk
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/buttons.p1 buttons.c 
 	@-${MV} ${OBJECTDIR}/buttons.d ${OBJECTDIR}/buttons.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/buttons.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
-	
-${OBJECTDIR}/rtc.p1: rtc.c  nbproject/Makefile-${CND_CONF}.mk 
-	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/rtc.p1.d 
-	@${RM} ${OBJECTDIR}/rtc.p1 
-	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/rtc.p1 rtc.c 
-	@-${MV} ${OBJECTDIR}/rtc.d ${OBJECTDIR}/rtc.p1.d 
-	@${FIXDEPS} ${OBJECTDIR}/rtc.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 
